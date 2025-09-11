@@ -15,7 +15,7 @@ const Games = () => {
       title: "STINK!",
       logo: "/images/stink-logo.png",
       description: "A survival-action rogue-like shooter that dares to be bold, hilarious, and disgustingly fun. Face hordes of bathroom-themed monsters using outrageous abilities!",
-      image: "/images/stink-moodboard.png",
+      image: "/images/stink-cover.jpeg",
       status: "In Development",
       path: "/games/stink"
     },

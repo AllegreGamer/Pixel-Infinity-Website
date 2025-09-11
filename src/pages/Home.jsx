@@ -162,7 +162,7 @@ const Home = () => {
     <div className="bg-gray-800 rounded-2xl p-8 shadow-xl">
       <Link to="/games/stink" className="block">
         <img 
-          src="/images/stink-logo.png" 
+          src="/images/stink-cover-small.png" 
           alt="STINK!" 
           className="max-w-xs mx-auto mb-6 hover:scale-105 transition-transform duration-300"
         />

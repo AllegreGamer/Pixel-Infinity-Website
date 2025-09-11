@@ -25,13 +25,14 @@ const Games = () => {
       <section className="relative min-h-[600px]">
         {/* Background Image */}
         <div 
-          className="absolute inset-0 w-full h-full"
-          style={{
-            backgroundImage: `url('/images/stink-moodboard.png')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        />
+  className="absolute inset-0 w-full h-full"
+  style={{
+    backgroundImage: `url('/images/stink-cover2.jpeg')`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat'
+  }}
+/>
 
        {/* Content Container */}
 <div className="relative max-w-6xl mx-auto px-4 py-20">
