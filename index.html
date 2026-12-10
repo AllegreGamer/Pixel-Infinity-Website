@@ -1,13 +1,1846 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pixel Infinity Studio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="/images/pixel-infinity-logo.png">
+<title>Pixel Infinity Studios</title>
+<meta name="description" content="Pixel Infinity Studios — an indie game studio from Sydney making games with late-'90s pixel graphics and modern mechanics. STINK!, Operation Midnight, Skakko Matto.">
+<meta name="theme-color" content="#03050D">
+<meta property="og:title" content="Pixel Infinity Studios">
+<meta property="og:description" content="Old-school pixel graphics, refreshed for today. STINK!, Operation Midnight, Skakko Matto.">
+<meta property="og:image" content="/assets/cover-stink.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Lato:wght@400;900&amp;family=JetBrains+Mono:wght@400;700&amp;family=Press+Start+2P&amp;display=swap">
+<style>
+body{margin:0;background:#03050D}
+a{color:#8FD3FF}a:hover{color:#FFFFFF}
+*{box-sizing:border-box}
+.pis{--bg:#03050D;--s1:#0B0F1A;--s2:#141A28;--line:rgba(255,255,255,.08);--ink:#F5F6FA;--muted:#9AA3B5;--dim:#7C859A;font-family:Inter,-apple-system,'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font:600 13px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.h2{font:700 clamp(38px,5.4vw,72px)/1.02 Inter,sans-serif;letter-spacing:-.045em;margin:0}
+.lead{font:400 clamp(17px,1.5vw,20px)/1.6 Inter,sans-serif;letter-spacing:-.01em;color:var(--muted);margin:0}
+.display{font:800 clamp(48px,8vw,112px)/.95 Inter,sans-serif;letter-spacing:-.05em;margin:0}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(3,5,13,.7);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.navbtn{background:none;border:0;color:#C9CED9;font:500 13px Inter,sans-serif;padding:0 10px;min-height:44px;cursor:pointer;transition:color .2s}
+.navbtn:hover{color:#fff}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);cursor:pointer;min-height:44px;padding:0;font:600 15px Inter,sans-serif;letter-spacing:-.01em}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#cbdb2a,#00acdc,#524fa2,#b62467,#f37131);pointer-events:none}
+
+/* ---------- buttons ---------- */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:0;font:400 11px/1 'Press Start 2P',monospace;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#F5F6FA;background:linear-gradient(90deg,#F5F6FA 50%,rgba(255,255,255,.05) 50%) right/200% 100% no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px);transition:background-position .4s steps(8),color .2s steps(2) .15s}
+.pill:hover{background-position:left;color:#03050D}
+.pill:focus-visible{outline:2px solid #8FD3FF;outline-offset:4px}
+
+/* PIXEL button — a 24x5 mosaic of cells: bevelled 8-bit edges, a glint that sweeps diagonally, and on hover the cells flip to logo colours in a ripple from where the cursor entered */
+.pxb{--mx:-99;--my:-99;position:relative;display:inline-flex;align-items:center;justify-content:center;width:320px;max-width:100%;height:64px;padding:0;border:0;background:none;cursor:pointer;text-decoration:none;color:#F5F6FA;font:400 12px/1 'Press Start 2P',monospace;letter-spacing:.04em;text-transform:uppercase;-webkit-tap-highlight-color:transparent}
+.pxb:hover{color:#fff}
+.pxb:focus-visible{outline:2px solid #8FD3FF;outline-offset:6px}
+.pxb-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(40,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:1px;pointer-events:none}
+/* each cell measures its distance from the cursor (in cells) and rises in relief inside a small radius */
+.pxb-grid i{--base:#1A2240;--d:hypot(calc(var(--cx) - var(--mx)), calc(var(--cy) - var(--my)));--lift:clamp(0, calc(1 - var(--d) / 3.4), 1);display:block;position:relative;z-index:calc(var(--lift) * 10);background:color-mix(in srgb, var(--c) calc(var(--lift) * 100%), var(--base));transform:translate(calc(var(--lift) * -3px), calc(var(--lift) * -3px));box-shadow:calc(var(--lift) * 3px) calc(var(--lift) * 3px) 0 rgba(0,0,0,.75);transition:transform .12s ease-out,background-color .12s ease-out,box-shadow .12s ease-out}
+.pxb-grid i.s{--base:#1E2749}
+.pxb-grid i.t{--base:#34406A}
+.pxb-grid i.b{--base:#0B0F1D}
+.pxb-grid i.k{visibility:hidden}
+.pxb:hover .pxb-grid i{--base:#212B52}
+.pxb:hover .pxb-grid i.t{--base:#3C4A7A}
+.pxb:hover .pxb-grid i.b{--base:#0B0F1D}
+.pxb.ghost .pxb-grid i{--base:rgba(255,255,255,.035)}
+.pxb.ghost .pxb-grid i.t,.pxb.ghost .pxb-grid i.b{--base:rgba(255,255,255,.4)}
+.pxb:active .pxb-grid i{transform:none;box-shadow:none}
+.pxb-label{position:relative;z-index:20;pointer-events:none;text-shadow:2px 2px 0 #000,-1px -1px 0 #000}
+
+/* VENOM button — gooey symbiote with glossy specular light (see #pi-goo) */
+.venom{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 36px;border:0;background:none;color:#fff;font:600 16px Inter,sans-serif;letter-spacing:-.01em;cursor:pointer;text-decoration:none;isolation:isolate;--amp:1;--tx:0px;--ty:0px;filter:drop-shadow(0 0 26px rgba(122,108,255,.35))}
+.venom:hover{--amp:2;color:#fff}
+.venom:focus-visible{outline:2px solid #8FD3FF;outline-offset:10px;border-radius:999px}
+.vgoo{position:absolute;inset:-36px;filter:url(#pi-goo);z-index:-1;pointer-events:none}
+.vb{position:absolute;display:block;background:#0E0C18;border-radius:50%}
+.vcore{left:36px;right:36px;top:36px;bottom:36px;border-radius:999px;transition:transform .6s cubic-bezier(.3,1.7,.4,1)}
+.venom:hover .vcore{transform:scale(1.05,1.14)}
+.vl{width:28px;height:28px;left:26px;top:calc(50% - 14px);animation:oozeL 3.1s ease-in-out infinite}
+.vr{width:30px;height:30px;right:24px;top:calc(50% - 15px);animation:oozeR 2.7s ease-in-out infinite}
+.vt1{width:22px;height:22px;left:32%;top:28px;animation:oozeT 2.3s ease-in-out infinite}
+.vt2{width:18px;height:18px;left:66%;top:30px;animation:oozeT 2.9s ease-in-out infinite .6s}
+.vd{width:16px;height:22px;left:58%;bottom:30px;animation:drip 2.6s cubic-bezier(.55,0,.8,.4) infinite}
+.vd2{width:12px;height:18px;left:24%;bottom:32px;animation:drip 3.4s cubic-bezier(.55,0,.8,.4) infinite 1.1s}
+.vreach{width:34px;height:34px;left:calc(50% - 17px);top:calc(50% - 17px);transform:translate(var(--tx),var(--ty));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes oozeL{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(calc(-16px*var(--amp)),calc(-5px*var(--amp))) scale(.7)}}
+@keyframes oozeR{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(calc(18px*var(--amp)),calc(6px*var(--amp))) scale(.65)}}
+@keyframes oozeT{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(calc(4px*var(--amp)),calc(-16px*var(--amp))) scale(.6)}}
+@keyframes drip{0%{transform:translateY(0) scale(1,1);opacity:1}55%{transform:translateY(calc(14px*var(--amp))) scale(.8,1.7);opacity:1}80%{transform:translateY(calc(30px*var(--amp))) scale(.5,.5);opacity:1}100%{transform:translateY(calc(40px*var(--amp))) scale(.2);opacity:0}}
+.vlabel{position:relative;z-index:1;pointer-events:none}
+
+/* ---------- placeholder art: dithered, tinted by --acc ---------- */
+.dart{background-color:#080A12;background-image:repeating-conic-gradient(rgba(0,0,0,.45) 0 25%,transparent 0 50%),radial-gradient(circle at 72% 28%,color-mix(in srgb,var(--acc) 70%,transparent),transparent 58%),radial-gradient(circle at 15% 90%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 50%),linear-gradient(160deg,#0B0E18,#05060B);background-size:4px 4px,100% 100%,100% 100%,100% 100%}
+canvas.pximg{display:block}
+
+/* ---------- HERO: dither particle logo ---------- */
+.hero{position:relative;z-index:3;height:1500px;background:transparent}
+/* ---------- DEPTH NAVIGATION: the home is one fixed stage; scrolling flies the camera forward through scenes ---------- */
+.depth{position:relative;margin-top:-52px}
+.dstage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1000px;perspective-origin:50% 50%;background:#03050D}
+.scene{position:absolute !important;left:0;right:0;top:0;height:100% !important;margin:0 !important;padding:64px 0 16px !important;display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:transparent !important;border:0 !important;transform-origin:50% 50%;will-change:transform,opacity;visibility:hidden}
+.scene > *{transform:scale(var(--fit,1));transform-origin:50% 50%}
+.hero.scene{padding:0 !important}
+.hero.scene > *{transform:none}
+.herostick{position:sticky;top:0;height:900px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(10,16,34,var(--heroBg,1)) 0%,rgba(0,0,0,var(--heroBg,1)) 70%)}
+.herocv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.herofade{position:absolute;left:0;right:0;bottom:84px;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 16px;text-align:center}
+.tagline{margin:0;font:400 clamp(20px,2.1vw,28px) Inter,sans-serif;letter-spacing:-.02em;color:#C9CED9}
+.late{animation:lateIn 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:3.4s}
+.late2{animation:lateIn 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:3.9s}
+@keyframes lateIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.soundbtn{position:absolute;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s}
+.soundbtn:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.24em;color:#7C859A;margin:0;pointer-events:none}
+
+/* ---------- scroll-driven bits (progressive: base state = finished) ---------- */
+@supports (animation-timeline: scroll()){
+  .progress{animation:grow linear both;animation-timeline:scroll(root)}
+  .hero{view-timeline-name:--hero}
+
+  .story{view-timeline-name:--story}
+
+  .xsec{view-timeline-name:--xv}
+  .xl{animation:explode linear both;animation-timeline:--xv;animation-range:contain 8% contain 50%}
+  .xlab{animation:labIn linear both;animation-timeline:--xv;animation-range:contain 30% contain 52%}
+  .spiral{view-timeline-name:--sp}
+
+  .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes fadeAway{to{opacity:0;transform:translateY(-40px);filter:blur(6px)}}
+@keyframes lit{from{color:#232938}to{color:var(--to,#F5F6FA)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.word{--lit:clamp(0, calc((var(--q, 1) - var(--a)) / 0.08), 1);color:color-mix(in srgb, var(--to,#F5F6FA) calc(var(--lit) * 100%), #232938)}
+.herofade,.hint{opacity:clamp(0, calc(1 - var(--q, 0) * 5), 1)}
+.hero.scene .herostick{height:100%;position:relative}
+
+/* ---------- EXPLODED VIEW ---------- */
+.xsec{position:relative;height:1900px;background:#03050D}
+.xstick{position:sticky;top:52px;min-height:780px;display:flex;align-items:center}
+.xstage{perspective:1800px;display:flex;align-items:center;justify-content:center;min-height:620px}
+.xstack{position:relative;width:min(380px,70vw);aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg);animation:xfloat 9s ease-in-out infinite}
+@keyframes xfloat{0%,100%{transform:rotateX(58deg) rotateZ(-38deg)}50%{transform:rotateX(54deg) rotateZ(-30deg)}}
+.xl{position:absolute;inset:0;border-radius:14px;transform:translateZ(var(--z));box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 60px -10px rgba(0,0,0,.6);overflow:hidden}
+@keyframes explode{from{transform:translateZ(0)}to{transform:translateZ(var(--z))}}
+@keyframes labIn{from{opacity:0}to{opacity:1}}
+.xlab{position:absolute;left:10px;top:10px;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:6px}
+.legend{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.aiq{margin:28px 0 0;font:400 12px/1.8 'Press Start 2P',monospace;color:#cbdb2a}
+.ailist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ailist li{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 20px;border-radius:16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.aik{font:600 16px Inter,sans-serif;letter-spacing:-.01em;color:#F5F6FA}
+.aid{font:400 14px/1.5 Inter,sans-serif;color:var(--muted)}
+.ait{font:400 9px/1 'Press Start 2P',monospace;padding:8px 9px;white-space:nowrap;color:#03050D;background:#00acdc;clip-path:polygon(3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px),0 3px,3px 3px)}
+.ait.human{background:#cbdb2a}
+/* AI disclosure builds itself as the camera dwells: title lights word by word, paragraphs fade up, rows wipe in by pixel steps */
+.aip{--r:clamp(0, calc((var(--q, 1) - var(--s)) / .08), 1);opacity:var(--r);transform:translateY(calc((1 - var(--r)) * 16px))}
+.ailist li{--r:clamp(0, calc((var(--q, 1) - .42 - var(--i) * .07) / .07), 1);clip-path:inset(0 calc((1 - round(down, var(--r) * 12, 1) / 12) * 100%) 0 0);transform:translateX(calc((1 - var(--r)) * 28px))}
+.aiq{--r:clamp(0, calc((var(--q, 1) - .8) / .14), 1);clip-path:inset(0 calc((1 - round(down, var(--r) * 24, 1) / 24) * 100%) 0 0)}
+.ait.third{background:#cc519e;color:#fff}
+@media (max-width: 700px){ .ailist li{grid-template-columns:1fr;gap:8px} .ait{justify-self:start} }
+.legend li{display:flex;gap:14px;align-items:baseline;font:400 15px/1.5 Inter,sans-serif;color:var(--muted)}
+.legend b{font:700 12px 'JetBrains Mono',monospace;color:#fff;min-width:26px}
+.legend strong{color:#E6E9F0;font-weight:600}
+
+/* ---------- GAMES: image accordion + 3D parallax ---------- */
+.acc{display:flex;gap:12px;height:min(560px,56vh)}
+.panel{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;border-radius:26px;overflow:hidden;cursor:pointer;background:#080A12;color:var(--ink);text-align:left;font-family:inherit;transition:flex-grow .9s cubic-bezier(.2,.8,.2,1),box-shadow .4s;--mx:0;--my:0}
+.panel.on{flex-grow:6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.panel:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+.p-art{position:absolute;inset:-40px;transform:translate(calc(var(--mx) * -26px),calc(var(--my) * -18px)) scale(1.04);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.p-emb{position:absolute;right:8%;top:12%;width:42%;max-width:300px;height:auto;color:var(--acc);opacity:.35;transform:translate(calc(var(--mx) * 34px),calc(var(--my) * 24px)) rotate(calc(var(--mx) * 6deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.panel.on .p-emb{opacity:.85}
+.p-cover{position:absolute;top:3%;right:50%;height:64%;width:auto;max-width:none;transform:translate(calc(50% + var(--mx) * 30px),calc(var(--my) * 14px));opacity:.5;filter:grayscale(.7) brightness(.65);transition:right .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;pointer-events:none}
+.panel.on .p-cover{right:5%;transform:translate(calc(var(--mx) * 30px),calc(var(--my) * 14px));opacity:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.pl-cover{inset:auto;right:5%;bottom:0;height:96%;width:auto;transform:translateZ(90px);filter:drop-shadow(0 40px 50px rgba(0,0,0,.7))}
+.p-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.5);transition:filter .8s}
+.panel.on .p-img{filter:none}
+.panel:hover .p-img{filter:grayscale(.3) brightness(.8)}
+.panel.on:hover .p-img{filter:none}
+.pg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg-shade{background:linear-gradient(90deg,rgba(3,5,13,.85) 0%,rgba(3,5,13,.35) 45%,transparent 70%),linear-gradient(0deg,rgba(3,5,13,.8) 0%,transparent 45%);transform:translateZ(-20px) scale(1.05)}
+.hc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.story article{border-radius:24px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);padding:36px}
+.story h3{margin:0 0 14px;font:700 24px Inter,sans-serif;letter-spacing:-.02em;color:var(--acct)}
+.story p{margin:0;font:400 16px/1.7 Inter,sans-serif;color:#C9CED9}
+.p-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,5,13,.92) 0%,rgba(3,5,13,.2) 55%,transparent 80%)}
+.p-vert{position:absolute;left:50%;bottom:28px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:700 20px Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap;transition:opacity .4s}
+.panel.on .p-vert{opacity:0}
+.p-body{position:absolute;left:40px;right:40px;bottom:40px;opacity:0;transform:translate(calc(var(--mx) * 10px),20px);transition:opacity .5s .15s,transform .7s cubic-bezier(.2,.8,.2,1) .1s;pointer-events:none}
+.panel.on .p-body{opacity:1;transform:translate(calc(var(--mx) * 10px),0)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:600 12px Inter,sans-serif;color:#E6E9F0;background:rgba(255,255,255,.1);padding:6px 12px;border-radius:980px;width:max-content;backdrop-filter:blur(8px)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.p-name{display:block;font:800 clamp(40px,5vw,72px)/.95 Inter,sans-serif;letter-spacing:-.05em;margin:18px 0 12px;white-space:nowrap}
+.p-line{display:block;font:400 17px/1.5 Inter,sans-serif;color:#C9CED9;max-width:440px;margin-bottom:18px}
+.p-more{font:500 15px Inter,sans-serif;color:var(--acct)}
+
+/* ---------- ASCII ---------- */
+.asciibox{position:relative;border-radius:28px;background:#05070D;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;aspect-ratio:1/1;max-height:600px;width:100%}
+.asciicv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+
+/* ---------- FROM POLYGON TO GAME (Viper) ---------- */
+.vsec{position:relative;height:3400px;background:#03050D}
+.vstick{position:sticky;top:52px;min-height:780px;display:flex;align-items:center}
+.vstage{position:relative;height:min(640px,72vh);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#141d3a 0%,#05070F 72%);box-shadow:inset 0 0 0 1px var(--line)}
+.vstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background-image:linear-gradient(rgba(0,172,220,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(0,172,220,.22) 1px,transparent 1px);background-size:32px 32px;background-position:0 var(--gy,0px);transform:perspective(500px) rotateX(64deg);transform-origin:50% 100%;opacity:.5;pointer-events:none}
+.vcv{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;z-index:1}
+.vhud{position:absolute;left:22px;right:22px;top:18px;z-index:2;display:flex;justify-content:space-between;gap:12px;font:400 10px/1.4 'Press Start 2P',monospace;color:#7C859A;letter-spacing:.05em;pointer-events:none}
+.vhud span:first-child{color:#cbdb2a}
+.vload{position:absolute;left:0;right:0;top:50%;z-index:2;margin:0;text-align:center;font:400 11px 'Press Start 2P',monospace;color:#7C859A;pointer-events:none}
+.vsteps{list-style:none;margin:32px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.vsteps li{display:flex;gap:16px;align-items:baseline;padding:14px 16px;border-radius:14px;color:#566074;transition:background .4s,color .4s}
+.vsteps li b{font:400 10px 'Press Start 2P',monospace;min-width:26px;color:inherit}
+.vsteps li strong{display:block;font:600 17px Inter,sans-serif;color:inherit;margin-bottom:3px}
+.vsteps li span{font:400 14px/1.5 Inter,sans-serif}
+.vsteps li.on{background:var(--s2);color:#F5F6FA}
+.vsteps li.on b{color:#cbdb2a}
+@media (max-width: 760px){ .vstage{height:480px} .vsec{height:3000px} .vsteps li:not(.on){display:none} }
+
+/* ---------- DEVLOG terminal ---------- */
+.term{position:relative;border-radius:18px;background:#05070C;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.8);overflow:hidden;font:400 13px/1.8 'JetBrains Mono',monospace;color:#C9CED9}
+.term::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:#0B0F1A}
+.term-bar i{width:10px;height:10px;border-radius:2px;background:#2C3759}
+.term-bar i:first-child{background:#ec1c24}.term-bar i:nth-child(2){background:#fff200}.term-bar i:nth-child(3){background:#00a651}
+.term-bar span{margin-left:10px;font-size:11px;color:#7C859A}
+.term-banner{display:flex;flex-direction:column;padding:20px 22px 6px;font:400 clamp(3.5px,0.42vw,6px)/1 'JetBrains Mono',monospace;white-space:pre;overflow-x:auto;background:linear-gradient(90deg,#cbdb2a,#00acdc,#524fa2,#cc519e,#f37131);-webkit-background-clip:text;background-clip:text;color:transparent}
+.term-body{padding:12px 22px 26px;overflow-x:auto}
+.tl{margin:0;white-space:pre}
+.tl-in{display:inline-block;vertical-align:bottom;white-space:pre;overflow:hidden;width:0}
+.tdim{color:#5C6578}
+.term[data-on="1"] .tl-in{animation:typeIn calc(var(--n) * 26ms) steps(var(--n)) both;animation-delay:var(--d)}
+@keyframes typeIn{from{width:0}to{width:calc(var(--n) * 1ch)}}
+.tcaret{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:#cbdb2a;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){ .tl-in{width:auto} }
+
+/* ---------- SPIRAL GALLERY ---------- */
+.spiral{position:relative;height:2400px;background:#070A13;border-top:1px solid rgba(255,255,255,.06)}
+.spstick{position:relative;height:calc(100vh - 80px);overflow:hidden}
+.spstage{position:absolute;inset:0;perspective:1500px;display:flex;align-items:center;justify-content:center}
+.helix{position:relative;width:0;height:0;transform-style:preserve-3d;transform:translateY(calc(240px - var(--q, .5) * 440px)) rotateY(calc(var(--q, .5) * -416deg));--R:500px}
+@keyframes helixSpin{from{transform:translateY(240px) rotateY(0deg)}to{transform:translateY(-200px) rotateY(-416deg)}}
+.hcard{position:absolute;left:-150px;top:-95px;width:300px;height:190px;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(calc(var(--i) * 32deg)) translateZ(var(--R)) translateY(calc(var(--i) * 34px - 238px));box-shadow:0 30px 60px -20px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font-family:inherit;text-align:left}
+.hcard:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+.hc-art{position:absolute;inset:0}
+.hc-txt{position:absolute;left:16px;right:16px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.hc-txt b{font:700 17px Inter,sans-serif;letter-spacing:-.02em}
+.hc-txt span{font:500 11px 'JetBrains Mono',monospace;color:#C9CED9}
+.sphead{position:absolute;top:56px;left:0;right:0;z-index:2;pointer-events:none}
+
+/* ---------- TEAM: particle portrait ---------- */
+.portrait{position:relative;border-radius:28px;background:#020308;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;height:min(500px,56vh)}
+.teamcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pcap{position:absolute;left:28px;bottom:24px;right:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.member{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:64px;padding:0 20px;border:0;border-radius:16px;background:transparent;color:var(--muted);font-family:inherit;text-align:left;cursor:pointer;transition:background .3s,color .3s}
+.member:hover,.member.on{background:var(--s2);color:#fff}
+.member b{font:600 17px Inter,sans-serif;letter-spacing:-.01em}
+.member span{font:400 14px Inter,sans-serif;color:var(--dim)}
+.member .sw{width:10px;height:10px;border-radius:3px;flex:0 0 10px;opacity:.4;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.4,1)}
+.member.on .sw{opacity:1;transform:scale(1.4) rotate(45deg)}
+
+/* ---------- GAME PAGE ---------- */
+.enter{animation:pageIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.pstage{position:relative;height:640px;border-radius:32px;overflow:hidden;perspective:1100px;background:#05060B;box-shadow:inset 0 0 0 1px var(--line);--rx:0deg;--ry:0deg}
+.pscene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pl{position:absolute;inset:0}
+.pl-bg{inset:-12%;transform:translateZ(-180px) scale(1.25)}
+.pl-floor{inset:auto -40% -10% -40%;height:60%;transform:translateZ(-60px) rotateX(72deg);transform-origin:50% 100%;background-image:linear-gradient(color-mix(in srgb,var(--acc) 50%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--acc) 50%,transparent) 1px,transparent 1px);background-size:48px 48px;opacity:.35;animation:floorRun 3s linear infinite}
+@keyframes floorRun{to{background-position:0 48px,0 0}}
+.pl-emb{inset:auto;right:8%;top:14%;width:30%;height:auto;color:var(--acc);opacity:.8;transform:translateZ(80px)}
+.pl-front{inset:auto;left:6%;bottom:9%;right:6%;transform:translateZ(160px) scale(.84);transform-origin:0 100%;display:flex;flex-direction:column;gap:16px}
+.ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:24px;overflow:hidden;color:#C9CED9;font:500 13px/1.5 Inter,sans-serif;padding:24px}
+.ph span{position:relative;z-index:1;background:rgba(0,0,0,.5);padding:8px 14px;border-radius:10px;backdrop-filter:blur(6px)}
+.ph b{display:block;color:#fff;font-weight:600;font-size:14px}
+.ph .liq{position:absolute;inset:-20px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin:0}
+.spec div{background:var(--s1);padding:22px 24px}
+.spec dt{font:500 13px Inter,sans-serif;color:var(--dim);margin:0 0 6px}
+.spec dd{font:600 17px Inter,sans-serif;color:var(--ink);margin:0}
+.feat{border-radius:24px;background:var(--s2);padding:32px;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.feat .num{font:700 13px 'JetBrains Mono',monospace;color:var(--acct)}
+.feat h4{margin:0;font:600 22px Inter,sans-serif;letter-spacing:-.02em;color:#C9CED9}
+.feat p{margin:0;font:400 15px/1.6 Inter,sans-serif;color:var(--dim)}
+.textlink{background:none;border:0;padding:0;min-height:44px;color:#8FD3FF;font:500 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.textlink:hover{color:#fff}
+
+/* ---------- screenshot gallery + viewer ---------- */
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px}
+.shot{position:relative;aspect-ratio:16/9;border:0;padding:0;border-radius:14px;overflow:hidden;background:#080A12;cursor:zoom-in;box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.shot:hover{transform:translateY(-3px)}
+.shot:focus-visible{outline:2px solid #8FD3FF;outline-offset:3px}
+.shot.big{grid-column:span 2;grid-row:span 2}
+.shot canvas{position:absolute;inset:0;width:100%;height:100%}
+.shot-cap{position:absolute;left:12px;bottom:10px;font:400 9px/1.4 'Press Start 2P',monospace;color:#fff;text-shadow:2px 2px 0 #000;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.shot:hover .shot-cap,.shot:focus-visible .shot-cap{opacity:1;transform:none}
+@media (max-width: 900px){ .shots{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.lb{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:64px 80px}
+.lb-bg{position:absolute;inset:0;border:0;padding:0;background:rgba(3,5,13,.94);cursor:zoom-out}
+.lb-fig{position:relative;margin:0;width:100%;max-width:1400px;animation:lbIn .4s steps(8) both}
+.lb-fig img{display:block;width:100%;height:auto;max-height:calc(100vh - 160px);object-fit:contain;border-radius:10px}
+.lb-fig figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font:400 10px/1.4 'Press Start 2P',monospace;color:#C9CED9}
+@keyframes lbIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lb-nav{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border:0;background:rgba(255,255,255,.1);color:#fff;font:400 14px 'Press Start 2P',monospace;cursor:pointer;clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+.lb-nav:hover{background:#cbdb2a;color:#03050D}
+.lb-nav.prev{left:16px}.lb-nav.next{right:16px}
+.lb-nav.lb-x{top:16px;right:16px;margin-top:0}
+@media (max-width: 700px){ .lb{padding:64px 12px} .lb-nav.prev,.lb-nav.next{top:auto;bottom:16px} }
+
+/* ---------- pixel-wipe page transition ---------- */
+.wipe{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));pointer-events:none}
+.wipe i{display:block;transform:scale(0);animation:wp 1s cubic-bezier(.6,0,.4,1) both;animation-delay:var(--wd)}
+@keyframes wp{0%{transform:scale(0) rotate(45deg)}30%,70%{transform:scale(1.04) rotate(0)}100%{transform:scale(0) rotate(-45deg)}}
+
+/* ---------- footer ---------- */
+.foot a{color:#C9CED9;text-decoration:none;font:400 14px Inter,sans-serif;display:inline-flex;align-items:center;min-height:32px}
+.foot a:hover{color:#fff}
+
+@media (max-width: 900px){
+  .acc{flex-direction:column;height:auto}
+  .panel{flex:none;height:88px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+  .panel.on{height:420px}
+  .p-vert{writing-mode:horizontal-tb;transform:none;left:24px;bottom:auto;top:30px}
+  .p-body{left:24px;right:24px;bottom:28px}
+  .helix{--R:300px}
+  .hcard{width:220px;height:140px;left:-110px;top:-70px}
+}
+@media (max-width: 560px){
+  .herostick{height:760px}
+  .hero{height:1250px}
+  .helix{--R:220px}
+  .pstage{height:520px}
+}
+@media (prefers-reduced-motion: reduce){
+  .pis *,.pis *::before,.pis *::after{animation:none !important;transition:none !important}
+}
+</style>
+<style>html,body{margin:0;background:#03050D}#app{min-height:100vh}</style>
+<script src="/assets/three.min.js"></script>
+<script src="/assets/GLTFLoader.js"></script>
+<script src="/assets/preact-htm.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+var html = htmPreact.html, PreactComponent = htmPreact.Component;
+
+class Component extends PreactComponent {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'home', wipeOn: false, wipeCol: null, member: 0, active: 0, vstage: 0, vstatus: 'idle' };
+    this.BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    this.SCENES = [{ id: 'pis-top', d: 1.1 }, { id: 'pis-lab', d: 1.2 }, { id: 'pis-build', d: 3.5 }, { id: 'pis-games', d: 0.9 }, { id: 'pis-devlog', d: 0.9 }, { id: 'pis-spiral', d: 2 }, { id: 'pis-team', d: 0.9 }, { id: 'pis-ai', d: 1.8 }, { id: 'pis-join', d: 0.6 }];
+    this.DT = 0.7;
+    this.LENSPAL = [[203, 219, 42], [0, 172, 220], [82, 79, 162], [182, 36, 103], [243, 113, 49], [255, 242, 0], [0, 166, 81], [115, 208, 238]];
+    // Pixel Infinity logo tiles: [col, row, colour, angle] — from the studio boot intro
+    this.TILES = [[1,0,"#bfd848",0],[2,0,"#9ba8d6",0],[3,0,"#00a651",0],[4,0,"#cbdb2a",0],[1,1,"#79b5e3",0],[2,1,"#00a651",0],[3,1,"#cbdb2a",0],[5,1,"#cbdb2a",0],[6,1,"#fff200",0],[1,2,"#524fa2",0],[2,2,"#6cc8bf",0],[3,2,"#81c560",0],[4,2,"#cbdb2a",0],[5,2,"#00a651",0],[6,2,"#cbdb2a",0],[1,3,"#00acdc",0],[2,3,"#524fa2",0],[3,3,"#b5e3ef",0],[4,3,"#00a651",0],[5,3,"#cbdb2a",0],[6,3,"#74c25d",0],[7,3,"#ec1c24",0],[1,4,"#524fa2",0],[2,4,"#73d0ee",0],[3,4,"#524fa2",0],[4,4,"#98d8e0",0],[5,4,"#0f9647",0],[6,4,"#abd037",0],[7,4,"#00a651",0],[1,5,"#662d91",0],[2,5,"#524fa2",0],[3,5,"#13acbf",0],[4,5,"#524fa2",0],[1,6,"#a264a9",0],[2,6,"#662d91",0],[3,6,"#524fa2",0],[4,6,"#3168b2",0],[1,7,"#662d91",0],[2,7,"#b62467",0],[3,7,"#493292",0],[4,7,"#524fa2",0],[1,8,"#cc519e",0],[2,8,"#8e54a2",0],[3,8,"#b62467",0],[4,8,"#662d91",0],[0,9,"#f15922",0],[1,9,"#f37131",0],[2,9,"#b62467",0],[3,9,"#662d91",0],[4,9,"#b62467",0],[7.92,-0.89,"#fff200",6],[6.46,-0.4,"#cbdb2a",0],[7.53,0.55,"#cbdb2a",2],[5.19,-0.39,"#9bcb3b",1],[7.35,1.77,"#eff1ab",1],[8.47,3.62,"#ed1c24",15]];
+    this.GAMES = [
+      { id: 'stink', name: 'STINK!', genre: 'Survival-action comedy', status: 'In development', accent: '#cbdb2a', accentText: '#DDEA6A',
+        cover: '/assets/cover-stink.jpg', focus: '50% 30%', logoInArt: true,
+        shots: [
+          { src: '/assets/stink-01.jpg', cap: 'Powers in the desert' },
+          { src: '/assets/stink-02.jpg', cap: 'Powers in the forest' },
+          { src: '/assets/stink-03.jpg', cap: 'Desert ambush' },
+          { src: '/assets/stink-04.jpg', cap: 'Snow level' },
+          { src: '/assets/stink-07.jpg', cap: 'Level-up cards' },
+          { src: '/assets/stink-11.jpg', cap: 'Night ride' },
+          { src: '/assets/stink-05.jpg', cap: 'Forest ride' },
+          { src: '/assets/stink-12.jpg', cap: 'Card packs' },
+          { src: '/assets/stink-06.jpg', cap: 'Specials shop' },
+          { src: '/assets/stink-08.jpg', cap: 'Paint arena' }
+        ],
+        line: 'Face hordes of bathroom-themed monsters using outrageous abilities!',
+        hook: 'Bold, hilarious, and disgustingly fun.',
+        pitch: 'STINK! is a comedic survival-action game where players use hilarious and disgusting abilities to fight off hordes of bathroom-themed monsters. The game combines resource management, skill upgrades, and character progression, culminating in an epic boss fight after a set survival time.',
+        feats: [
+          { t: 'Hilarious Gameplay', p: 'Hilarious and disgusting abilities against hordes of bathroom-themed monsters — with resource management, skill upgrades and character progression, culminating in an epic boss fight after a set survival time.' },
+          { t: 'Deep Storyline', p: 'A surreal journey of self-discovery. Alessandro, burdened by betrayals and anger, is pulled into a surreal world where hostile toilets embody his deepest fears. Armed with unlikely tools, he must fight through this twisted reality.' },
+          { t: 'Deeper Meaning', p: 'Born from authentic pain, it aims to transform that pain into something constructive and entertaining — a love letter to anyone wrestling with their inner demons.' }
+        ],
+        story: [
+          { t: 'The Story', p: 'STINK! follows the story of Alessandro, a man in his early thirties who embarks on a surreal and cathartic journey. During a nighttime stop at a highway rest area, his repressed frustrations and years of accumulated disappointments transport him to a distorted world where his inner demons take form as hostile creatures.' },
+          { t: 'A Deeper Meaning', p: 'Beneath its irreverent facade, STINK! serves as a bold metaphor for managing repressed emotions and transforming pain into strength. The game delves into how negative experiences, rather than being buried, can be confronted and “expelled” in a cathartic way. With profane humor and a provocative aesthetic, STINK! addresses deep themes such as betrayal, abandonment, and the quest for personal redemption.' },
+          { t: 'The Origin', p: 'This game was born from authentic pain, but aims to transform that pain into something constructive and entertaining. It’s a love letter to anyone wrestling with their inner demons, a reminder that even the “dirtiest” emotions can become powerful tools for healing. Sometimes, to move forward, we must “return the shit” we were forced to swallow — even if only in a video game.' }
+        ] },
+      { id: 'midnight', name: 'Operation Midnight', genre: '[Genre]', status: 'In development', accent: '#7A6CFF', accentText: '#ABA3FF', line: '[One-line pitch]', cover: '/assets/cover-midnight.jpg', focus: '50% 40%' },
+      { id: 'seria', name: 'Seria A 97/98', genre: 'Football', status: 'In development', accent: '#00a651', accentText: '#5FD68E', line: '[One-line pitch]', cover: '/assets/cover-seria.jpg', focus: '55% 40%' },
+      { id: 'pummarola', name: 'Pummarola Simulator', genre: 'Pizza simulator', status: 'In development', accent: '#f37131', accentText: '#FFA36F', line: '[One-line pitch]', cover: '/assets/cover-pummarola.jpg', focus: '35% 50%' },
+      { id: 'skakko', name: 'Skakko Matto', genre: 'Chess', status: 'In development', accent: '#a264a9', accentText: '#D9A3DE', line: '[One-line pitch]', cover: '/assets/cover-skakko.jpg', focus: '50% 25%', logoInArt: true },
+      { id: 'cop', name: 'COP CARNAGE', genre: 'Arcade roguelike', status: 'In development', accent: '#00acdc', accentText: '#6FD4F2', line: 'The arcade ball-buster, reborn in 3D as an endless police roguelike.', cover: '/assets/cover-cop.jpg', focus: '40% 50%', logoInArt: true },
+      { id: 'hostage', name: 'The Hostage', genre: 'Psychological thriller', status: 'In development', accent: '#ec1c24', accentText: '#FF8A8F', line: 'One hundred binary choices. One hostage to save — yourself.', cover: '/assets/cover-hostage.jpg', focus: '50% 45%' }
+    ];
+    // On the site: STINK! first, then Operation Midnight and Skakko Matto (the most advanced).
+    // The others stay here, ready, but hidden — add their id to SHOWN to bring one back.
+    var ORDER = ['stink', 'midnight', 'skakko', 'seria', 'pummarola', 'hostage', 'cop'];
+    var SHOWN = ['stink', 'midnight', 'skakko'];
+    this.GAMES.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
+    this.ALL_GAMES = this.GAMES;
+    this.GAMES = this.GAMES.filter(function (g) { return SHOWN.indexOf(g.id) !== -1; });
+    this.ICONS = {
+      hostage: 'M7 21v-8M17 21v-8M5.5 13h13M7 13V4.5h10V13M9.5 7.5h5M9.5 10h5',
+      seria: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9zM12 3v5M15.3 10.4l5-1.6M14 14.3l3 4.3M10 14.3l-3 4.3M8.7 10.4l-5-1.6',
+      pummarola: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 3v18M3.5 9l17 6M3.5 15l17-6M9 8.5h.01M15 15.5h.01M8 15h.01',
+      skakko: 'M12 3v4M10 5h4M8 21h8M7 18h10l-1.5-6.5a3.5 3.5 0 1 0-7 0z',
+      stink: 'M7 20c-2-3 2-5 0-8s2-5 0-8M12 20c-2-3 2-5 0-8s2-5 0-8M17 20c-2-3 2-5 0-8s2-5 0-8',
+      midnight: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5zM17 3.5v2M16 4.5h2M20.5 8v1.4M19.8 8.7h1.4',
+      cop: 'M12 2.5l7.5 3v6c0 4.6-3.2 8.3-7.5 10-4.3-1.7-7.5-5.4-7.5-10v-6zM12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z',
+      soccer: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9zM12 3v5M15.3 10.4l5-1.6M14 14.3l3 4.3M10 14.3l-3 4.3M8.7 10.4l-5-1.6',
+      ultima: 'M7 12a5 5 0 0 1 10 0M12 3.5v2M5.2 6.2l1.4 1.4M18.8 6.2l-1.4 1.4M2 15.5c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8M2 20c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8'
+    };
+    this.TEAM = [
+      { name: 'Alessandro Gregori', role: 'CEO & Game Designer', color: '#7A6CFF', photo: '/assets/alessandro.jpg' },
+      { name: 'Aslan Sepe', role: 'Music Producer', color: '#00a651', photo: '/assets/aslan.jpg' },
+      { name: 'Anya Filipenko', role: 'Art Director', color: '#cc519e', photo: '/assets/anya.jpg' },
+      { name: 'Christian Zaffi', role: 'Quality Assurance', color: '#00acdc' },
+      { name: 'Peter Petrov', role: 'Game Developer', color: '#cbdb2a', photo: '/assets/peter.jpg' },
+      { name: 'Claude AI', role: 'Programmer', color: '#D97757' }
+    ].map(function (m) {
+      m.initials = m.name.split(/[\s&]+/).filter(Boolean).map(function (p) { return p[0]; }).join('').slice(0, 2);
+      return m;
+    });
+    this.mouse = { x: -9999, y: -9999 };
+    this._raf = 0;
+    this._hero = null;
+    this._team = null;
+    this._asc = { A: 0.6, B: 0.2, va: 0.02, vb: 0.012 };
+    this._ac = null;
+    this._fontsReady = false;
+    this._reduce = false;
+  }
+
+  componentDidMount() {
+    var self = this;
+    this._onMove = function (e) { self.mouse.x = e.clientX; self.mouse.y = e.clientY; };
+    this._onOut = function () { self.mouse.x = -9999; self.mouse.y = -9999; };
+    try {
+      window.addEventListener('pointermove', this._onMove, { passive: true });
+      document.documentElement.addEventListener('pointerleave', this._onOut);
+      this._reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (e) {}
+    try { document.fonts.load('900 80px Lato').then(function () { self._fontsReady = true; }, function () { self._fontsReady = true; }); } catch (e) { this._fontsReady = true; }
+    setTimeout(function () { self._fontsReady = true; }, 1800);
+    // preload team photos; when one arrives, the portrait on screen rebuilds from it
+    this._imgs = {};
+    this.TEAM.forEach(function (m, i) {
+      if (!m.photo) return;
+      try {
+        var img = new Image();
+        img.onload = function () { self._imgs[i] = img; if (self._team && self._team.member === i) self._team.member = -1; };
+        img.src = m.photo;
+      } catch (e) {}
+    });
+    var loop = function (ts) {
+      self._raf = requestAnimationFrame(loop);
+      try { self.frame(ts); } catch (err) {}
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() {
+    try { cancelAnimationFrame(this._raf); } catch (e) {}
+    try {
+      window.removeEventListener('pointermove', this._onMove);
+      document.documentElement.removeEventListener('pointerleave', this._onOut);
+    } catch (e) {}
+    try { if (this._ac) this._ac.close(); } catch (e) {}
+  }
+
+  /* ---------- helpers ---------- */
+  rgb(hex) { var n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  shade(hex, amt) {
+    var c = this.rgb(hex), t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+    return 'rgb(' + c.map(function (v) { return Math.round(v + (t - v) * p); }).join(',') + ')';
+  }
+  fit(cv) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = cv.clientWidth, h = cv.clientHeight;
+    var W = Math.max(1, Math.round(w * dpr)), H = Math.max(1, Math.round(h * dpr));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(W / Math.max(1, w), 0, 0, H / Math.max(1, h), 0, 0);
+    return ctx;
+  }
+  // scenes of the depth stage, in order: d = how long the camera dwells there (in screen heights)
+  depthFrame() {
+    var dm = document.querySelector('.depth');
+    if (!dm) { this._q = {}; return; }
+    var vh = window.innerHeight || 900, r = dm.getBoundingClientRect(), s = Math.max(0, -r.top / vh);
+    var S = this.SCENES, T = this.DT, a = 0, q = this._q = {};
+    this._fitTick = ((this._fitTick || 0) + 1) % 20;
+    for (var i = 0; i < S.length; i++) {
+      var el = document.getElementById(S[i].id), d = S[i].d;
+      if (!el) { a += d + T; continue; }
+      var rel, qq;
+      if (s < a) { rel = (a - s) / T; qq = 0; } else if (s <= a + d) { rel = 0; qq = (s - a) / d; } else { rel = -(s - a - d) / T; qq = 1; }
+      var op = rel > 0 ? 1 - rel * 1.15 : 1 + rel * 2.4;
+      op = Math.max(0, Math.min(1, op));
+      var z = rel > 0 ? -rel * 1800 : -rel * 900;
+      el.style.transform = 'translateZ(' + z.toFixed(1) + 'px)';
+      el.style.opacity = op.toFixed(3);
+      el.style.visibility = op > 0.01 ? 'visible' : 'hidden';
+      el.style.pointerEvents = Math.abs(rel) < 0.12 ? 'auto' : 'none';
+      el.style.zIndex = String(Math.round(100 - rel * 40));
+      el.style.setProperty('--q', qq.toFixed(4));
+      q[S[i].id] = qq;
+      if (this._fitTick === 0 && op > 0.01 && el.firstElementChild && !el.classList.contains('hero')) {
+        var need = 0; for (var c = el.firstElementChild; c; c = c.nextElementSibling) need = Math.max(need, c.scrollHeight);
+        var avail = el.clientHeight - 80;
+        el.style.setProperty('--fit', need > avail && need > 0 ? (avail / need).toFixed(3) : '1');
+      }
+      a += d + T;
+    }
+  }
+
+  sceneTop(id) {
+    var dm = document.querySelector('.depth'); if (!dm) return null;
+    var vh = window.innerHeight || 900, a = 0;
+    for (var i = 0; i < this.SCENES.length; i++) {
+      if (this.SCENES[i].id === id) return window.scrollY + dm.getBoundingClientRect().top + (a + 0.02) * vh;
+      a += this.SCENES[i].d + this.DT;
+    }
+    return null;
+  }
+
+  visible(el) {
+    if (!el) return false;
+    var scn = el.closest && el.closest('.scene');
+    if (scn && scn.style.visibility !== 'visible') return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < (window.innerHeight || 900);
+  }
+
+  frame(now) {
+    try { this.depthFrame(); } catch (e) {}
+    var h = document.getElementById('pi-hero-cv');
+    if (this.visible(h)) this.drawHero(h, now);
+    var a = document.getElementById('pi-ascii-cv');
+    if (this.visible(a)) this.drawAscii(a, now);
+    var vc = document.getElementById('pi-viper-cv');
+    if (this.visible(vc)) { try { this.drawViper(vc, now); } catch (err) {} }
+    var tm = document.getElementById('pi-term');
+    if (tm && !tm.getAttribute('data-on')) {
+      var tr = tm.getBoundingClientRect();
+      var tsc = tm.closest('.scene');
+      if (tr.width > 0 && tr.top < (window.innerHeight || 900) * 0.8 && tr.bottom > 0 && (!tsc || parseFloat(tsc.style.opacity || '0') > 0.9)) tm.setAttribute('data-on', '1');
+    }
+    var t = document.getElementById('pi-team-cv');
+    if (this.visible(t)) this.drawTeam(t, now);
+    this.drawPixImages(now);
+  }
+
+  /* ================= HERO: dither particle logo + scroll detonation ================= */
+  spaced(g, str, x, y, size, track, weight) {
+    g.font = (weight || 900) + ' ' + size + 'px Lato, "Helvetica Neue", Arial, sans-serif';
+    var ws = str.split('').map(function (c) { return g.measureText(c).width; });
+    var total = ws.reduce(function (a, b) { return a + b; }, 0) + track * (ws.length - 1);
+    var cx = x - total / 2;
+    for (var i = 0; i < str.length; i++) { g.fillText(str[i], cx, y); cx += ws[i] + track; }
+    return total;
+  }
+
+  buildHero(w, h, now) {
+    var oc = document.createElement('canvas'), g = oc.getContext('2d');
+    g.font = '900 34.2px Lato, "Helvetica Neue", Arial, sans-serif';
+    var unitW = 0; 'STUDIOS'.split('').forEach(function (c) { unitW += g.measureText(c).width; }); unitW = (unitW + 2.6 * 6) / 10;
+    var C = Math.min(h * 0.6 / 17.8, 40, (w * 0.86) / unitW);
+    var cx = w / 2, oy = h * 0.15 + 0.89 * C, left = cx - 3.02 * C;
+    var n = C >= 18 ? 4 : 3, sub = C / n, self = this;
+    var centreY = oy + 8 * C;
+    var rnd = Math.random;
+    var parts = [], locks = [];
+    this.TILES.forEach(function (T) {
+      var c = T[0], r = T[1], col = T[2], ang = T[3] * Math.PI / 180;
+      var tcx = left + c * C + C / 2, tcy = oy + r * C + C / 2;
+      var dirA = rnd() * Math.PI * 2, dist = (500 + rnd() * 500) * (C / 38.6);
+      var d = (0.3 + (9 - r) * 0.07 + rnd() * 0.35) * 1.3;
+      locks.push(d + 0.55);
+      for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+        var lx = (i + 0.5) * sub - C / 2, ly = (j + 0.5) * sub - C / 2;
+        var hx = tcx + lx * Math.cos(ang) - ly * Math.sin(ang), hy = tcy + lx * Math.sin(ang) + ly * Math.cos(ang);
+        var b = self.BAYER[(j & 3) * 4 + (i & 3)] / 16;
+        var shade = b > 0.75 ? self.shade(col, -0.25) : (b < 0.13 ? self.shade(col, 0.22) : col);
+        var vx0 = hx - cx, vy0 = hy - centreY, len = Math.sqrt(vx0 * vx0 + vy0 * vy0) || 1;
+        parts.push({
+          hx: hx, hy: hy,
+          sx: tcx + Math.cos(dirA) * dist + (rnd() - 0.5) * C * 2, sy: tcy + Math.sin(dirA) * dist + (rnd() - 0.5) * C * 2,
+          ex: vx0 / len * (w * 0.3 + rnd() * w * 0.55) + (rnd() - 0.5) * C * 8,
+          ey: vy0 / len * (h * 0.3 + rnd() * h * 0.5) + (rnd() - 0.5) * C * 8 - rnd() * h * 0.2,
+          d: d + rnd() * 0.05, lock: d + 0.55, k: 0.085, damp: 0.8, depth: 22 + rnd() * 14,
+          s: sub + 0.6, c: shade, c2: self.shade(col, -0.6), text: false, a: 1
+        });
+      }
+    });
+    parts.forEach(function (q) { q.x = q.sx; q.y = q.sy; q.vx = 0; q.vy = 0; });
+    return { w: w, h: h, C: C, cx: cx, oy: oy, left: left, centreY: centreY, snap: sub, parts: parts, locks: locks, t0: now, textBuilt: false, par: { x: 0, y: 0 } };
+  }
+
+  buildHeroText(H) {
+    H.textBuilt = true;
+    var w = H.w, h = H.h, C = H.C, self = this;
+    var oc = document.createElement('canvas'); oc.width = Math.ceil(w); oc.height = Math.ceil(h);
+    var g = oc.getContext('2d');
+    var step = Math.max(2, Math.round(C / 6.5));
+    var y0 = Math.max(0, Math.floor(H.oy + 10.6 * C)), y1 = Math.min(oc.height, Math.ceil(H.oy + 18.4 * C));
+    var sample = function (color, alt, delayBase, delaySpread, tw) {
+      var data = g.getImageData(0, 0, oc.width, oc.height).data, rnd = Math.random;
+      for (var y = y0; y < y1; y += step) for (var x = 0; x < oc.width; x += step) {
+        if (data[(y * oc.width + x) * 4 + 3] < 128) continue;
+        var gx = Math.round(x / step), gy = Math.round(y / step);
+        var b = self.BAYER[(gy & 3) * 4 + (gx & 3)] / 16;
+        var vx0 = x - H.cx, vy0 = y - H.centreY, len = Math.sqrt(vx0 * vx0 + vy0 * vy0) || 1;
+        var q = {
+          hx: x, hy: y, sx: x + (rnd() - 0.5) * C * 0.8, sy: y + C * 1.6,
+          ex: vx0 / len * (w * 0.3 + rnd() * w * 0.6) + (rnd() - 0.5) * C * 6,
+          ey: vy0 / len * (h * 0.3 + rnd() * h * 0.5) + (rnd() - 0.5) * C * 6,
+          d: delayBase + ((x - (H.cx - tw / 2)) / Math.max(1, tw)) * delaySpread + rnd() * 0.05,
+          k: 0.07, damp: 0.78, depth: 9 + rnd() * 5, s: step * 0.92, c: color, c2: alt, text: true, a: 0.72 + 0.28 * b
+        };
+        q.x = q.sx; q.y = q.sy; q.vx = 0; q.vy = 0;
+        H.parts.push(q);
+      }
+    };
+    g.fillStyle = '#fff';
+    var tw1 = this.spaced(g, 'PIXEL INFINITY', H.cx, H.oy + 12.49 * C, 1.6 * C, 0.23 * C);
+    var tw2 = this.spaced(g, 'STUDIOS', H.cx, H.oy + 15.6 * C, 3.42 * C, 0.26 * C);
+    sample('#F5F6FA', '#524fa2', 2.47, 0.4, Math.max(tw1, tw2));
+    g.clearRect(0, 0, oc.width, oc.height);
+    g.fillStyle = '#fff';
+    var tw3 = this.spaced(g, 'by Allegre Gamer', H.cx, H.oy + 17.5 * C, 0.66 * C, 0.04 * C, 400);
+    sample('#4FB3FF', '#3168b2', 3.1, 0.3, tw3);
+  }
+
+  drawHero(cv, now) {
+    var ctx = this.fit(cv), w = cv.clientWidth, h = cv.clientHeight;
+    var H = this._hero;
+    if (!H || Math.abs(H.w - w) > 2 || Math.abs(H.h - h) > 2) {
+      H = this._hero = this.buildHero(w, h, H ? H.t0 : now);
+      if (H.t0 !== now) { H.parts.forEach(function (q) { q.x = q.hx; q.y = q.hy; }); }
+    }
+    var t = this._reduce ? 99 : (now - H.t0) / 1000;
+    if (!H.textBuilt && (this._fontsReady || t > 2.3)) {
+      this.buildHeroText(H);
+      if (t > 3.5) H.parts.forEach(function (q) { if (q.text) { q.x = q.hx; q.y = q.hy; } });
+    }
+    ctx.clearRect(0, 0, w, h);
+
+    // scroll detonation progress
+    var p = 0, sec = document.getElementById('pis-top');
+    if (sec && !this._reduce) {
+      var sr = sec.getBoundingClientRect(), span = Math.max(h * 0.75, sr.height - h);
+      p = (this._q && this._q['pis-top'] != null) ? this._q['pis-top'] : Math.min(1, Math.max(0, -sr.top / span));
+    }
+    var e = Math.pow(p, 1.3);
+    // the hero's backdrop clears as it detonates, so the next section shows through behind the flying pixels
+    if (cv.parentElement) cv.parentElement.style.setProperty('--heroBg', Math.max(0, 1 - e * 1.8).toFixed(3));
+
+    var cr = cv.getBoundingClientRect(), mx = this.mouse.x - cr.left, my = this.mouse.y - cr.top;
+    var inside = mx > 0 && my > 0 && mx < w && my < h;
+    H.par.x += ((inside ? mx / w - 0.5 : 0) - H.par.x) * 0.05;
+    H.par.y += ((inside ? my / h - 0.5 : 0) - H.par.y) * 0.05;
+    var R = H.C * 2.8, R2 = R * R, ps = H.parts, BAY = this.BAYER, snap = H.snap * (1 + 2.4 * e);
+
+    for (var i = 0; i < ps.length; i++) {
+      var q = ps[i];
+      if (t < q.d) continue;
+      var tx = q.hx + q.ex * e + H.par.x * q.depth, ty = q.hy + q.ey * e + H.par.y * q.depth;
+      q.vx += (tx - q.x) * q.k; q.vy += (ty - q.y) * q.k;
+      if (inside) {
+        var dx = q.x - mx, dy = q.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 0.01) { var d = Math.sqrt(d2), f = (1 - d / R) * 3.4; q.vx += dx / d * f; q.vy += dy / d * f; }
+      }
+      q.vx *= q.damp; q.vy *= q.damp; q.x += q.vx; q.y += q.vy;
+    }
+
+    for (var k = 0; k < ps.length; k++) {
+      var z = ps[k];
+      if (t < z.d) continue;
+      var a = (z.text ? Math.min(1, (t - z.d) / 0.45) : Math.min(1, (t - z.d) * 3)) * z.a * (1 - e * e * e);
+      if (a <= 0.01) continue;
+      var s = z.s * (1 + 2.4 * e), x = z.x, y = z.y, col = z.c;
+      if (e > 0.01) {
+        var gx = Math.round(x / snap), gy = Math.round(y / snap);
+        x = gx * snap; y = gy * snap;
+        if (BAY[(gy & 3) * 4 + (gx & 3)] / 16 < e * 0.95) col = z.c2;
+      }
+      ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      if (!z.text) {
+        var lt = t - z.lock;
+        if (lt > 0 && lt < 0.14) { ctx.globalAlpha = 0.6 * a; ctx.fillStyle = '#fff'; ctx.fillRect(x - s / 2, y - s / 2, s, s); }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  burst(cx, cy) {
+    var H = this._hero; if (!H) return;
+    H.parts.forEach(function (q) {
+      var dx = q.x - cx, dy = q.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (d < 320) { var f = (1 - d / 320) * 30 * (0.5 + Math.random()); q.vx += dx / d * f; q.vy += dy / d * f; }
+    });
+  }
+
+  replay() {
+    var H = this._hero; if (!H) return;
+    H.t0 = performance.now();
+    H.parts.forEach(function (q) { q.x = q.sx; q.y = q.sy; q.vx = 0; q.vy = 0; });
+    this.sound(H.locks);
+  }
+
+  // Web Audio port of the intro's synth: whoosh, a blip per tile lock, chord, shing
+  sound(lockTimes) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!this._ac) {
+        var ac0 = new AC();
+        var out0 = ac0.createGain(); out0.gain.value = 0.8;
+        var comp = ac0.createDynamicsCompressor(); out0.connect(comp); comp.connect(ac0.destination);
+        var nb0 = ac0.createBuffer(1, ac0.sampleRate, ac0.sampleRate), dd = nb0.getChannelData(0);
+        for (var i = 0; i < dd.length; i++) dd[i] = Math.random() * 2 - 1;
+        this._ac = ac0; this._out = out0; this._nb = nb0;
+      }
+      var ac = this._ac, out = this._out, nb = this._nb;
+      if (ac.state === 'suspended') ac.resume();
+      var now = ac.currentTime + 0.05;
+      var env = function (g, t, v, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); };
+      var tone = function (type, f0, f1, dur, v, t) { var o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); env(g, t, v, dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.02); };
+      var noise = function (ft, f0, f1, dur, v, t, q) { var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = nb; s.loop = true; f.type = ft; f.Q.value = q || 1; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur); env(g, t, v, dur); s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02); };
+      var tw = now + 0.33;
+      noise('bandpass', 200, 3200, 1.1, 0.22, tw, 1.6); tone('sine', 80, 160, 1.0, 0.08, tw);
+      var sc = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31];
+      var locks = lockTimes.slice().sort(function (x, y) { return x - y; });
+      locks.forEach(function (l, idx) {
+        var n = idx + 1, step = sc[n % sc.length] + 12 * Math.floor(n / sc.length / 2);
+        var f = 392 * Math.pow(2, Math.min(step, 30) / 12), t = now + l;
+        tone('square', f, f, 0.05, 0.022, t); tone('triangle', f * 2, f * 2, 0.04, 0.012, t + 0.01);
+      });
+      var tc = now + locks[locks.length - 1];
+      [130.8, 196, 261.6, 329.6, 392, 587.3].forEach(function (f, k) { tone('triangle', f, f, 2.4, 0.06, tc + k * 0.035); tone('sine', f * 1.003, f * 1.003, 2.4, 0.03, tc + k * 0.035); });
+      noise('highpass', 6000, 9000, 1.8, 0.05, tc + 0.05, 1); tone('sine', 65.4, 65.4, 2.2, 0.12, tc);
+      var ts = now + 2.5;
+      noise('highpass', 4000, 9000, 0.5, 0.08, ts, 1); tone('sine', 1568, 2093, 0.4, 0.035, ts);
+    } catch (e) {}
+  }
+
+  /* ================= ASCII torus ================= */
+  drawAscii(cv, now) {
+    var ctx = this.fit(cv), w = cv.clientWidth, h = cv.clientHeight, S = this._asc;
+    var fs = w < 480 ? 9 : 12, cw = fs * 0.6, ch = fs;
+    var cols = Math.floor(w / cw), rows = Math.floor(h / ch);
+    if (cols < 4 || rows < 4) return;
+    var cr = cv.getBoundingClientRect(), mx = (this.mouse.x - cr.left) / w - 0.5, my = (this.mouse.y - cr.top) / h - 0.5;
+    var inside = Math.abs(mx) < 0.5 && Math.abs(my) < 0.5;
+    var ta = inside ? 0.012 + my * 0.12 : 0.02, tb = inside ? 0.008 + mx * 0.12 : 0.012;
+    S.va += (ta - S.va) * 0.08; S.vb += (tb - S.vb) * 0.08;
+    if (!this._reduce) { S.A += S.va; S.B += S.vb; }
+    var n = cols * rows;
+    if (!S.z || S.z.length !== n) { S.z = new Float32Array(n); S.l = new Int8Array(n); }
+    S.z.fill(0); S.l.fill(-1);
+    var cA = Math.cos(S.A), sA = Math.sin(S.A), cB = Math.cos(S.B), sB = Math.sin(S.B);
+    var R1 = 1, R2 = 2, K2 = 5, scale = Math.min(w, h) * 0.4 * K2 / (R1 + R2);
+    for (var th = 0; th < 6.283; th += 0.07) {
+      var ct = Math.cos(th), st = Math.sin(th);
+      for (var ph = 0; ph < 6.283; ph += 0.02) {
+        var cp = Math.cos(ph), sp = Math.sin(ph);
+        var cx = R2 + R1 * ct, cy = R1 * st;
+        var x = cx * (cB * cp + sA * sB * sp) - cy * cA * sB;
+        var y = cx * (sB * cp - sA * cB * sp) + cy * cA * cB;
+        var z = K2 + cA * cx * sp + cy * sA, ooz = 1 / z;
+        var col = Math.floor((w / 2 + scale * ooz * x) / cw), row = Math.floor((h / 2 - scale * ooz * y) / ch);
+        if (col < 0 || col >= cols || row < 0 || row >= rows) continue;
+        var L = cp * ct * sB - cA * ct * sp - sA * st + cB * (cA * st - ct * sA * sp);
+        var idx = row * cols + col;
+        if (ooz > S.z[idx]) { S.z[idx] = ooz; S.l[idx] = L > 0 ? Math.min(11, Math.floor(L * 8)) : 0; }
+      }
+    }
+    var chars = '.,-~:;=!*#$@', ramp = ['#2a2350', '#3d3480', '#524fa2', '#3168b2', '#00acdc', '#13acbf', '#6cc8bf', '#81c560', '#abd037', '#cbdb2a', '#fff200', '#ffffff'];
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = '700 ' + fs + 'px "JetBrains Mono", monospace';
+    ctx.textBaseline = 'top';
+    for (var lv = 0; lv < 12; lv++) {
+      ctx.fillStyle = ramp[lv];
+      for (var r2 = 0; r2 < rows; r2++) for (var c2 = 0; c2 < cols; c2++) {
+        if (S.l[r2 * cols + c2] === lv) ctx.fillText(chars[lv], c2 * cw, r2 * ch);
+      }
+    }
+    ctx.fillStyle = '#3A4256';
+    ctx.font = '500 10px "JetBrains Mono", monospace';
+    ctx.fillText('A ' + (S.A % 6.283).toFixed(2) + '  B ' + (S.B % 6.283).toFixed(2) + '  ' + cols + '×' + rows, 16, h - 24);
+  }
+
+  /* ================= TEAM particle portrait ================= */
+  buildPortrait(w, h, m) {
+    var oc = document.createElement('canvas'); oc.width = Math.ceil(w); oc.height = Math.ceil(h);
+    var g = oc.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, oc.width, oc.height);
+    var cx = w / 2, r = Math.min(w, h) * 0.17, hy = h * 0.33;
+    var sg = g.createLinearGradient(0, hy + r * 1.3, 0, h);
+    sg.addColorStop(0, '#e0e0e0'); sg.addColorStop(1, '#1a1a1a');
+    g.fillStyle = sg; g.beginPath(); g.ellipse(cx, hy + r * 2.8, r * 2.25, r * 1.5, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7a7a7a'; g.fillRect(cx - r * 0.36, hy + r * 0.7, r * 0.72, r * 0.85);
+    var hg = g.createRadialGradient(cx - r * 0.35, hy - r * 0.45, r * 0.08, cx, hy, r * 1.1);
+    hg.addColorStop(0, '#ffffff'); hg.addColorStop(0.55, '#959595'); hg.addColorStop(1, '#222222');
+    g.fillStyle = hg; g.beginPath(); g.ellipse(cx, hy, r * 0.86, r * 1.05, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#000'; g.font = '900 ' + Math.round(r * 0.85) + 'px Lato, Arial, sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m.initials, cx, hy + r * 2.4);
+    var st = Math.max(4, Math.round(Math.min(w, h) / 92));
+    var data = g.getImageData(0, 0, oc.width, oc.height).data, out = [];
+    for (var y = 0; y < oc.height; y += st) for (var x = 0; x < oc.width; x += st) {
+      var lum = data[(y * oc.width + x) * 4] / 255;
+      var b = this.BAYER[((y / st) & 3) * 4 + ((x / st) & 3)] / 16;
+      if (lum > b * 0.9 + 0.06) out.push({ x: x, y: y, l: lum });
+    }
+    for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+    var c = m.color, shades = [this.shade(c, -0.55), c, this.shade(c, 0.4), '#ffffff'];
+    out.forEach(function (p) { p.c = shades[p.l < 0.35 ? 0 : p.l < 0.62 ? 1 : p.l < 0.86 ? 2 : 3]; });
+    return { pts: out, step: st };
+  }
+
+  // Real photo → dithered particles in the photo's own colours, quantised to 15-bit (PSX) colour
+  buildPhotoPortrait(w, h, img) {
+    var oc = document.createElement('canvas'); oc.width = Math.ceil(w); oc.height = Math.ceil(h);
+    var g = oc.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, oc.width, oc.height);
+    var size = Math.min(w * 0.94, h * 0.86), x0 = (w - size) / 2, y0 = h * 0.03;
+    g.drawImage(img, x0, y0, size, size);
+    var data = g.getImageData(0, 0, oc.width, oc.height).data, out = [];
+    var st = Math.max(3, Math.round(Math.min(w, h) / 112));
+    for (var y = 0; y < oc.height; y += st) for (var x = 0; x < oc.width; x += st) {
+      var o = (y * oc.width + x) * 4, r = data[o], gg = data[o + 1], b = data[o + 2];
+      var lum = (0.299 * r + 0.587 * gg + 0.114 * b) / 255;
+      var th = this.BAYER[((y / st) & 3) * 4 + ((x / st) & 3)] / 16;
+      if (lum > th * 0.85 + 0.05) {
+        var q = function (v) { return Math.min(255, Math.round(v * 1.08 / 8) * 8); };
+        out.push({ x: x, y: y, c: 'rgb(' + q(r) + ',' + q(gg) + ',' + q(b) + ')' });
+      }
+    }
+    for (var i = out.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+    return { pts: out, step: st };
+  }
+
+  drawTeam(cv, now) {
+    var ctx = this.fit(cv), w = cv.clientWidth, h = cv.clientHeight, T = this._team, N = 5200;
+    if (!T || Math.abs(T.w - w) > 2 || Math.abs(T.h - h) > 2) {
+      T = this._team = { w: w, h: h, member: -1, ps: [] };
+      for (var i = 0; i < N; i++) T.ps.push({ x: Math.random() * w, y: Math.random() * h, vx: 0, vy: 0, tx: w / 2, ty: h / 2, a: 0, ta: 0, c: '#fff' });
+    }
+    if (T.member !== this.state.member) {
+      T.member = this.state.member;
+      var P = null, img = this._imgs && this._imgs[T.member];
+      if (img) { try { P = this.buildPhotoPortrait(w, h, img); } catch (err) { P = null; } }
+      if (!P || !P.pts.length) P = this.buildPortrait(w, h, this.TEAM[T.member]);
+      T.step = P.step;
+      for (var k = 0; k < N; k++) {
+        var q = T.ps[k], src = P.pts.length ? P.pts[k % P.pts.length] : { x: w / 2, y: h / 2, c: '#fff' };
+        q.tx = src.x; q.ty = src.y; q.c = src.c; q.ta = k < P.pts.length ? 1 : 0;
+        q.vx += (Math.random() - 0.5) * 18; q.vy += (Math.random() - 0.5) * 18;
+      }
+    }
+    var cr = cv.getBoundingClientRect(), mx = this.mouse.x - cr.left, my = this.mouse.y - cr.top;
+    var inside = mx > 0 && my > 0 && mx < w && my < h, R = 80, R2 = R * R, t = now / 1000;
+    ctx.clearRect(0, 0, w, h);
+    var s = T.step * 0.72;
+    for (var n = 0; n < N; n++) {
+      var p = T.ps[n];
+      var nx = this._reduce ? 0 : Math.sin(t * 1.3 + n) * 0.6, ny = this._reduce ? 0 : Math.cos(t * 1.1 + n * 0.7) * 0.6;
+      p.vx += (p.tx + nx - p.x) * 0.045; p.vy += (p.ty + ny - p.y) * 0.045;
+      if (inside) {
+        var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 0.01) { var d = Math.sqrt(d2), f = (1 - d / R) * 5; p.vx += dx / d * f; p.vy += dy / d * f; }
+      }
+      p.vx *= 0.84; p.vy *= 0.84; p.x += p.vx; p.y += p.vy;
+      p.a += (p.ta - p.a) * 0.06;
+      if (p.a < 0.02) continue;
+      ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ================= navigation ================= */
+  scrollTo(id, instant) {
+    var behavior = instant ? 'auto' : 'smooth', self = this;
+    setTimeout(function () {
+      try {
+        if (!id) { window.scrollTo({ top: 0, behavior: behavior }); return; }
+        var st = self.sceneTop(id);
+        if (st != null) { window.scrollTo({ top: st, behavior: behavior }); return; }
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: behavior, block: 'start' });
+      } catch (e) {}
+    }, 60);
+  }
+
+  go(view, id) {
+    var self = this, s = this.state;
+    if (view === s.view) { this.scrollTo(id, false); return; }
+    if (s.wipeOn) return;
+    var col = null;
+    for (var i = 0; i < this.GAMES.length; i++) if (this.GAMES[i].id === view) col = this.GAMES[i].accent;
+    this.setState({ wipeOn: true, wipeCol: col });
+    setTimeout(function () { self._hero = null; self._team = null; self.setState({ view: view, lb: null }); self.scrollTo(id, true); }, 610);
+    setTimeout(function () { self.setState({ wipeOn: false }); }, 1320);
+  }
+
+  // 40 x 8 cells for the pixel buttons: hidden corners, light top/left bevel, dark bottom/right, dithered body, a logo colour each
+  pxCells() {
+    if (this._pxCells) return this._pxCells;
+    var pal = ['#cbdb2a', '#fff200', '#00acdc', '#73d0ee', '#81c560', '#6cc8bf', '#abd037', '#b5e3ef', '#f37131', '#bfd848', '#98d8e0', '#a264a9', '#cc519e'];
+    var seed = 97, out = [], BAY = this.BAYER;
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 40; x++) {
+      var corner = (x === 0 || x === 39) && (y === 0 || y === 7);
+      var cls = corner ? 'k' : ((y === 0 || x === 0) ? 't' : ((y === 7 || x === 39) ? 'b' : (BAY[(y & 3) * 4 + (x & 3)] > 11 ? 's' : '')));
+      out.push({ x: x, y: y, cls: cls, c: pal[Math.floor(rnd() * pal.length)] });
+    }
+    this._pxCells = out;
+    return out;
+  }
+
+  // Devlog entries — newest first. Lines in [brackets] are placeholders to fill in.
+  devlog() {
+    if (this._devlog) return this._devlog;
+    var rows = [
+      { date: '10.12.26', game: 'STUDIO', c: '#cbdb2a', msg: 'New website in the works.' },
+      { date: '10.12.26', game: 'LAB', c: '#00acdc', msg: 'Viper joins the site in real-time 3D.' },
+      { date: '[DATE]  ', game: 'STINK!', c: '#DDEA6A', msg: '[your update]' },
+      { date: '[DATE]  ', game: 'OPERATION MIDNIGHT', c: '#ABA3FF', msg: '[your update]' },
+      { date: '[DATE]  ', game: 'SKAKKO MATTO', c: '#D9A3DE', msg: '[your update]' }
+    ];
+    var d = 0.5;
+    this._devlog = rows.map(function (r) {
+      var n = 2 + r.date.length + 2 + r.game.length + 2 + r.msg.length;
+      var out = { date: r.date, game: r.game, c: r.c, msg: r.msg, n: n, d: d.toFixed(2) + 's' };
+      d += n * 0.026 + 0.35;
+      return out;
+    });
+    return this._devlog;
+  }
+
+  // "PIXEL INFINITY" in 5x5 block letters for the terminal banner
+  banner() {
+    if (this._banner) return this._banner;
+    var G = {
+      P: ['1111 ', '1   1', '1111 ', '1    ', '1    '], I: ['111', ' 1 ', ' 1 ', ' 1 ', '111'],
+      X: ['1   1', ' 1 1 ', '  1  ', ' 1 1 ', '1   1'], E: ['1111', '1   ', '111 ', '1   ', '1111'],
+      L: ['1   ', '1   ', '1   ', '1   ', '1111'], N: ['1   1', '11  1', '1 1 1', '1  11', '1   1'],
+      F: ['1111', '1   ', '111 ', '1   ', '1   '], T: ['11111', '  1  ', '  1  ', '  1  ', '  1  '],
+      Y: ['1   1', ' 1 1 ', '  1  ', '  1  ', '  1  '], ' ': ['  ', '  ', '  ', '  ', '  ']
+    };
+    var word = 'PIXEL INFINITY', rows = [];
+    for (var r = 0; r < 5; r++) {
+      rows.push(word.split('').map(function (ch) { return (G[ch] || G[' '])[r].replace(/1/g, '██').replace(/ /g, '  '); }).join('  '));
+    }
+    this._banner = rows;
+    return rows;
+  }
+
+  /* ================= VIPER: real-time three.js scene driven by scroll =================
+     stages: 0 wireframe · 1 parts (exploded, one logo colour each) · 2 flat shading ·
+             3 PSX (low-res render, vertex snapping, nearest-filtered texture) · 4 skinned + live procedural animation */
+  initViper(cv) {
+    var T = window.THREE;
+    if (!T || !T.GLTFLoader) return false;
+    var self = this, V = this._viper = { cv: cv, ready: false, rot: 0, look: { x: 0, y: 0 }, uSnap: { value: 4000 } };
+    try {
+      V.renderer = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: true });
+    } catch (e) { V.failed = true; this.setState({ vstatus: 'error' }); return true; }
+    V.renderer.setClearColor(0x000000, 0);
+    V.renderer.outputEncoding = T.sRGBEncoding;
+    V.scene = new T.Scene();
+    V.cam = new T.PerspectiveCamera(32, 1, 0.05, 50);
+    V.scene.add(new T.HemisphereLight(0xd8e4ff, 0x1a1430, 0.85));
+    var key = new T.DirectionalLight(0xffffff, 0.95); key.position.set(1.5, 3, 2.5); V.scene.add(key);
+    var rimA = new T.DirectionalLight(0x00acdc, 1.0); rimA.position.set(-3, 1.5, -2); V.scene.add(rimA);
+    var rimB = new T.DirectionalLight(0xcc519e, 0.8); rimB.position.set(3, 1, -2); V.scene.add(rimB);
+    V.pivot = new T.Group(); V.scene.add(V.pivot);
+    this.setState({ vstatus: 'loading' });
+    // texture loads as a plain image; the model is a base64 GLB decoded here, so nothing goes through data: or blob: URLs
+    V.tex = new T.TextureLoader().load('/assets/viper-tex.jpg');
+    V.tex.flipY = false; V.tex.encoding = T.sRGBEncoding; V.tex.magFilter = T.NearestFilter; V.tex.minFilter = T.NearestFilter; V.tex.generateMipmaps = false;
+    var fail = function (err) { V.failed = true; try { console.error('[viper]', err); } catch (e) {} self.setState({ vstatus: 'error', verr: String((err && err.message) || err || '').slice(0, 90) }); };
+    fetch('/assets/viper.glb.json').then(function (r) { if (!r.ok) throw new Error('model HTTP ' + r.status); return r.json(); }).then(function (j) {
+      var bin = atob(j.glb), bytes = new Uint8Array(bin.length);
+      for (var bi = 0; bi < bin.length; bi++) bytes[bi] = bin.charCodeAt(bi);
+      new T.GLTFLoader().parse(bytes.buffer, '', function (g) {
+        try { self.setupViper(g); } catch (err) { fail(err); }
+      }, fail);
+    }).catch(fail);
+    return true;
+  }
+
+  psxify(mat) {
+    var V = this._viper;
+    mat.onBeforeCompile = function (sh) {
+      sh.uniforms.uSnap = V.uSnap;
+      sh.vertexShader = sh.vertexShader
+        .replace('void main() {', 'uniform float uSnap;\nvoid main() {')
+        .replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.xy = floor(gl_Position.xy / gl_Position.w * uSnap + 0.5) / uSnap * gl_Position.w;');
+    };
+    return mat;
+  }
+
+  setupViper(g) {
+    var T = window.THREE, V = this._viper, self = this, root = g.scene, skinned = [];
+    root.traverse(function (o) { if (o.isSkinnedMesh) skinned.push(o); });
+    if (!skinned.length) throw new Error('no mesh');
+    var partOf = function (name) {
+      if (/Head|Neck/.test(name)) return 'head';
+      if (/Left(Shoulder|Arm|ForeArm|Hand)/.test(name)) return 'armL';
+      if (/Right(Shoulder|Arm|ForeArm|Hand)/.test(name)) return 'armR';
+      if (/Left(UpLeg|Leg|Foot|Toe)/.test(name)) return 'legL';
+      if (/Right(UpLeg|Leg|Foot|Toe)/.test(name)) return 'legR';
+      return 'torso';
+    };
+    var DIRS = { head: [0, 1, 0.1], torso: [0, 0, 0.25], armL: [1, 0.2, 0], armR: [-1, 0.2, 0], legL: [0.4, -1, 0.1], legR: [-0.4, -1, 0.1] };
+    var COLS = { head: 0xcbdb2a, torso: 0x524fa2, armL: 0x00acdc, armR: 0xcc519e, legL: 0xf37131, legR: 0x00a651 };
+    var wire = new T.MeshBasicMaterial({ color: 0x00acdc, wireframe: true, transparent: true, opacity: 0.55 });
+    var flat = new T.MeshLambertMaterial({ color: 0xa4abc8, flatShading: true });
+    var partCol = {}; Object.keys(COLS).forEach(function (k) { partCol[k] = new T.MeshLambertMaterial({ color: COLS[k], flatShading: true }); });
+    root.updateMatrixWorld(true);
+    var jp = {};
+    root.traverse(function (o) { if (o.isBone) jp[o.name.replace(/^mixamorig:?/, '')] = new T.Vector3().setFromMatrixPosition(o.matrixWorld); });
+    var neckY = jp.Neck ? jp.Neck.y : 1.5, armLX = jp.LeftArm ? jp.LeftArm.x : 0.2, armRX = jp.RightArm ? jp.RightArm.x : -0.2;
+    var legY = jp.LeftUpLeg ? jp.LeftUpLeg.y + 0.02 : 0.95, sideL = armLX >= armRX ? 1 : -1, midX = (armLX + armRX) / 2;
+    var armY = jp.LeftArm ? jp.LeftArm.y - 0.28 : 1.15;
+    var partAt = function (x, y) {
+      if (y > neckY && Math.abs(x - midX) < 0.14) return 'head';
+      if (y < legY) return (x - midX) * sideL > 0 ? 'legL' : 'legR';
+      if (y > armY && (x - armLX) * sideL > 0) return 'armL';
+      if (y > armY && (x - armRX) * sideL < 0) return 'armR';
+      return 'torso';
+    };
+    // clean, straight cuts: every part is the whole mesh, clipped by flat planes through the joints
+    V.renderer.localClippingEnabled = true;
+    var headY = neckY + 0.04;
+    // arms are cut a little outside the shoulder joint and only above the armpit, so no chest or flank comes away with them
+    var cutL = armLX + 0.06 * sideL, cutR = armRX - 0.06 * sideL, armBot = (jp.LeftArm ? jp.LeftArm.y : 1.4) - 0.15;
+    var PL = function (x, y, c) { return new T.Plane(new T.Vector3(x, y, 0), c); };
+    var REG = {
+      head: [PL(0, 1, -headY)],
+      torso: [PL(0, -1, headY), PL(0, 1, -legY), PL(-sideL, 0, cutL * sideL), PL(sideL, 0, -cutR * sideL)],
+      armL: [PL(0, -1, headY), PL(0, 1, -armBot), PL(sideL, 0, -cutL * sideL)],
+      armR: [PL(0, -1, headY), PL(0, 1, -armBot), PL(-sideL, 0, cutR * sideL)],
+      legL: [PL(0, -1, legY), PL(sideL, 0, -midX * sideL)],
+      legR: [PL(0, -1, legY), PL(-sideL, 0, midX * sideL)]
+    };
+    V.parts = new T.Group(); V.partMeshes = [];
+    var tris = 0;
+    skinned.forEach(function (sm) {
+      var mat = Array.isArray(sm.material) ? sm.material[0] : sm.material;
+      var tex = V.tex || (mat && mat.map);
+      if (tex) { tex.magFilter = T.NearestFilter; tex.minFilter = T.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true; }
+      var psxSkin = self.psxify(new T.MeshLambertMaterial({ map: tex || null, color: tex ? 0xffffff : 0x9aa3c0 }));
+      sm.material = psxSkin; sm.frustumCulled = false;
+      var geo = sm.geometry;
+      tris += (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
+      Object.keys(REG).forEach(function (k) {
+        var wp = REG[k].map(function (pl) { return pl.clone(); });
+        var mk = function (m) { m.clippingPlanes = wp; m.side = T.DoubleSide; return m; };
+        var mats = [
+          mk(new T.MeshBasicMaterial({ color: 0x00acdc, wireframe: true, transparent: true, opacity: 0.55 })),
+          mk(new T.MeshLambertMaterial({ color: COLS[k], flatShading: true })),
+          mk(new T.MeshLambertMaterial({ color: 0xa4abc8, flatShading: true })),
+          mk(self.psxify(new T.MeshLambertMaterial({ map: tex || null, color: tex ? 0xffffff : 0x9aa3c0 })))
+        ];
+        var m = new T.Mesh(geo, mats[0]); m.frustumCulled = false;
+        m.userData = { part: k, dir: new T.Vector3().fromArray(DIRS[k]).normalize(), mats: mats, local: REG[k], world: wp };
+        V.parts.add(m); V.partMeshes.push(m);
+      });
+    });
+    V.tris = Math.round(tris);
+    V.skin = root;
+    V.pivot.add(V.parts); V.pivot.add(V.skin);
+    V.bones = {};
+    root.traverse(function (o) { if (o.isBone) { V.bones[o.name.replace(/^mixamorig:?/, '')] = o; o.userData.rest = o.quaternion.clone(); o.userData.restPos = o.position.clone(); } });
+    V.ready = true;
+    // game animations (idle, walk, run, roll) from Mixamo, converted to in-place clips
+    fetch('/assets/viper-clips.json').then(function (r) { return r.json(); }).then(function (all) {
+      var k = 1; // clips are already retargeted onto Viper's own skeleton
+      V.mixer = new T.AnimationMixer(V.skin); V.actions = {};
+      Object.keys(all).forEach(function (n) {
+        var clip = T.AnimationClip.parse(all[n]);
+        clip.tracks.forEach(function (tr) { if (/Hips\.position$/.test(tr.name)) for (var i = 1; i < tr.values.length; i += 3) tr.values[i] *= k; });
+        V.actions[n] = V.mixer.clipAction(clip);
+      });
+      V.seq = [['idle', 3.5], ['walk', 3.2], ['run', 3.2], ['roll', all.roll ? all.roll.duration : 2.4]];
+      V.seqI = 0; V.seqT = 0;
+    }).catch(function (e) { try { console.error('[viper clips]', e); } catch (x) {} });
+    this.setState({ vstatus: 'ready' });
+  }
+
+  applyWorldRot(bone, q) {
+    var T = window.THREE;
+    var bw = bone.getWorldQuaternion(new T.Quaternion()), pw = bone.parent.getWorldQuaternion(new T.Quaternion());
+    bone.quaternion.copy(pw.invert().multiply(q.clone().multiply(bw)));
+    bone.updateMatrixWorld(true);
+  }
+
+  aimBone(bone, child, dir, amt) {
+    if (!bone || !child || amt <= 0) return;
+    var T = window.THREE, V = this._viper;
+    bone.updateMatrixWorld(true);
+    var a = new T.Vector3().setFromMatrixPosition(bone.matrixWorld), b = new T.Vector3().setFromMatrixPosition(child.matrixWorld);
+    var cur = b.sub(a).normalize();
+    var target = dir.clone().normalize().applyQuaternion(V.pivot.getWorldQuaternion(new T.Quaternion()));
+    var q = new T.Quaternion().setFromUnitVectors(cur, target);
+    q.slerp(new T.Quaternion(), 1 - amt);
+    this.applyWorldRot(bone, q);
+  }
+
+  // scroll picks the clip: idle → walk → run → roll; the roll is scrubbed by the scroll and ends the section
+  stepSequence(dt, p) {
+    var V = this._viper, q = Math.max(0, Math.min(1, (p - 0.6) / 0.4));
+    var name = 'idle';
+    if (V.current !== name) this.playClip(name, V.current ? 0.3 : 0);
+    var roll = V.actions.roll, rq = Math.max(0, Math.min(1, (q - 0.75) / 0.23));
+    if (roll && name === 'roll') { roll.paused = true; roll.time = rq * roll.getClip().duration * 0.999; }
+    var sp = { idle: 0, walk: 1.5, run: 4.2, roll: 0 }[V.current] || 0;
+    V.gy = ((V.gy || 0) + sp * dt * 70) % 32;
+    if (name === 'roll') V.gy = ((V.rollBase || 0) + rq * 160) % 32; else V.rollBase = V.gy;
+    if (V.cv && V.cv.parentElement) V.cv.parentElement.style.setProperty('--gy', V.gy.toFixed(1) + 'px');
+  }
+
+  playClip(name, fade) {
+    var V = this._viper, next = V.actions[name];
+    if (!next) return;
+    var prev = V.current && V.actions[V.current];
+    next.reset(); next.setEffectiveTimeScale(1); next.setEffectiveWeight(1); next.play();
+    if (prev && prev !== next) { if (fade > 0) next.crossFadeFrom(prev, fade, false); else prev.stop(); }
+    V.current = name;
+    if (this.state.vclip !== name) this.setState({ vclip: name });
+  }
+
+  poseViper(t, armAmt, cv, p) {
+    var T = window.THREE, V = this._viper, B = V.bones;
+    var dt = Math.min(0.05, Math.max(0, t - (V.lastT || t))); V.lastT = t;
+    if (V.mixer && V.actions) {
+      this.stepSequence(dt, p);
+      V.mixer.update(dt);
+      V.skin.updateMatrixWorld(true);
+    } else {
+      Object.keys(B).forEach(function (k) { B[k].quaternion.copy(B[k].userData.rest); B[k].position.copy(B[k].userData.restPos); });
+      V.skin.updateMatrixWorld(true);
+      if (B.Hips) { B.Hips.position.y = B.Hips.userData.restPos.y + Math.sin(t * 1.6) * 0.008; V.skin.updateMatrixWorld(true); }
+      this.aimBone(B.LeftArm, B.LeftForeArm, new T.Vector3(0.2, -1, 0.06), armAmt);
+      this.aimBone(B.RightArm, B.RightForeArm, new T.Vector3(-0.2, -1, 0.06), armAmt);
+      this.aimBone(B.LeftForeArm, B.LeftHand, new T.Vector3(0.12, -1, 0.3), armAmt);
+      this.aimBone(B.RightForeArm, B.RightHand, new T.Vector3(-0.12, -1, 0.3), armAmt);
+    }
+    var pq = V.pivot.getWorldQuaternion(new T.Quaternion()), pqi = pq.clone().invert();
+    var toWorld = function (e) { var q = new T.Quaternion().setFromEuler(e); return pq.clone().multiply(q).multiply(pqi); };
+    if (!V.mixer && B.Spine1) this.applyWorldRot(B.Spine1, toWorld(new T.Euler(Math.sin(t * 1.6) * 0.025, Math.sin(t * 0.7) * 0.05, 0)));
+    // head follows the cursor
+    var r = cv.getBoundingClientRect(), nx = 0, ny = 0;
+    if (this.mouse.x > -9000 && r.width > 0) { nx = Math.max(-1, Math.min(1, (this.mouse.x - (r.left + r.width / 2)) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (this.mouse.y - (r.top + r.height * 0.3)) / (r.height / 2))); }
+    V.look.x += (nx - V.look.x) * 0.08; V.look.y += (ny - V.look.y) * 0.08;
+    if (B.Neck) this.applyWorldRot(B.Neck, toWorld(new T.Euler(V.look.y * 0.18, V.look.x * 0.3, 0)));
+    if (B.Head) this.applyWorldRot(B.Head, toWorld(new T.Euler(V.look.y * 0.25, V.look.x * 0.45, 0)));
+  }
+
+  drawViper(cv, now) {
+    var V = this._viper;
+    if (V && V.cv !== cv) { try { V.renderer.dispose(); } catch (e) {} this._viper = V = null; }
+    if (!V) { if (!this.initViper(cv)) return; V = this._viper; }
+    if (!V.ready || V.failed) return;
+    var T = window.THREE, t = now / 1000;
+    var sec = document.getElementById('pis-build'), vh = window.innerHeight || 900, p = 0;
+    if (this._q && this._q['pis-build'] != null) p = this._q['pis-build'];
+    else if (sec) { var sr = sec.getBoundingClientRect(); p = Math.min(1, Math.max(0, -sr.top / Math.max(1, sr.height - vh))); }
+    var stage = p < 0.15 ? 0 : p < 0.3 ? 1 : p < 0.45 ? 2 : p < 0.6 ? 3 : 4;
+    if (stage !== this.state.vstage) this.setState({ vstage: stage });
+    var w = cv.clientWidth, h = cv.clientHeight; if (w < 2 || h < 2) return;
+    var pr = stage >= 3 ? 0.36 : Math.min(window.devicePixelRatio || 1, 2);
+    if (V.pr !== pr || V.w !== w || V.h !== h) {
+      V.renderer.setPixelRatio(pr); V.renderer.setSize(w, h, false);
+      V.cam.aspect = w / h; V.cam.updateProjectionMatrix();
+      var d = 4.6 * Math.max(1, 0.9 / V.cam.aspect);
+      V.cam.position.set(0, 1.0, d); V.cam.lookAt(0, 0.9, 0);
+      V.pr = pr; V.w = w; V.h = h;
+    }
+    var sm = function (x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    var e = sm((p - 0.15) / 0.06) * (1 - sm((p - 0.32) / 0.06));
+    V.uSnap.value = stage >= 3 ? 64 : 4000;
+    // rotation: turntable through the first stages, then face the viewer for the live stage
+    if (stage < 4 && !this._reduce) V.rot = p * Math.PI * 2.4 + t * 0.25;
+    else { var tgt = Math.round(V.rot / (Math.PI * 2)) * Math.PI * 2 + Math.sin(t * 0.5) * 0.12; V.rot += (tgt - V.rot) * 0.06; }
+    V.pivot.rotation.y = V.rot;
+    V.parts.visible = stage < 4; V.skin.visible = stage === 4;
+    if (stage < 4) {
+      for (var i = 0; i < V.partMeshes.length; i++) {
+        var m = V.partMeshes[i];
+        m.material = m.userData.mats[stage];
+        m.position.copy(m.userData.dir).multiplyScalar(e * 0.45);
+      }
+      // clipping planes live in world space: carry each part's cuts along with it
+      V.scene.updateMatrixWorld(true);
+      for (var pi = 0; pi < V.partMeshes.length; pi++) {
+        var pu = V.partMeshes[pi].userData;
+        for (var pj = 0; pj < pu.local.length; pj++) pu.world[pj].copy(pu.local[pj]).applyMatrix4(V.partMeshes[pi].matrixWorld);
+      }
+    } else {
+      V.pivot.updateMatrixWorld(true);
+      this.poseViper(t, sm((p - 0.6) / 0.05), cv, p);
+    }
+    V.renderer.render(V.scene, V.cam);
+  }
+
+  /* ================= PIXEL IMAGES: resolve from big pixels on first view; under the cursor a lens of
+     raised pixels, posterised to 15-bit colour, rippling through the logo palette ================= */
+  drawPixImages(now) {
+    var list = document.querySelectorAll('canvas.pximg');
+    if (!list.length) return;
+    if (!this._pxi) this._pxi = new WeakMap();
+    if (!this._imgCache) this._imgCache = {};
+    for (var i = 0; i < list.length; i++) { try { this.drawPixImage(list[i], now); } catch (e) {} }
+  }
+
+  drawPixImage(cv, now) {
+    var src = cv.getAttribute('data-src'); if (!src) return;
+    var scn = cv.closest('.scene'); if (scn && scn.style.visibility !== 'visible') return;
+    var r = cv.getBoundingClientRect(), vh = window.innerHeight || 900;
+    if (r.width < 2 || r.bottom < 0 || r.top > vh) return;
+    var img = this._imgCache[src];
+    if (!img) { img = new Image(); img.src = src; this._imgCache[src] = img; }
+    if (!img.complete || !img.naturalWidth) return;
+    var st = this._pxi.get(cv);
+    if (!st || st.src !== src) { st = { src: src, seen: now, lens: 0, mx: -999, my: -999, w: 0, h: 0, grid: null, clean: false }; this._pxi.set(cv, st); }
+    var w = cv.clientWidth, h = cv.clientHeight; if (w < 2 || h < 2) return;
+    var sized = st.w !== w || st.h !== h;
+    var inside = this.mouse.x >= r.left && this.mouse.x <= r.right && this.mouse.y >= r.top && this.mouse.y <= r.bottom;
+    if (inside) { st.mx = (this.mouse.x - r.left) * (w / r.width); st.my = (this.mouse.y - r.top) * (h / r.height); }
+    st.lens += ((inside ? 1 : 0) - st.lens) * 0.12;
+    if (this._reduce) st.seen = now - 2000;
+    var t = (now - st.seen) / 900;
+    var active = t < 1 || st.lens > 0.004;
+    if (!sized && !active && st.clean) return;
+
+    var ctx = this.fit(cv);
+    if (sized) { st.w = w; st.h = h; st.grid = null; }
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var fp = (cv.getAttribute('data-focus') || '50% 50%').split(' ');
+    var fx = (parseFloat(fp[0]) || 50) / 100, fy = (fp.length > 1 ? parseFloat(fp[1]) : 50) / 100;
+    var sc = Math.max(w / iw, h / ih), dw = iw * sc, dh = ih * sc, dx = (w - dw) * fx, dy = (h - dh) * fy;
+
+    ctx.clearRect(0, 0, w, h);
+    if (t < 1) {
+      var e = 1 - Math.pow(1 - Math.max(0, t), 3), k = Math.max(1, Math.round(36 * (1 - e)));
+      if (k > 1) {
+        var tw = Math.max(1, Math.ceil(w / k)), th = Math.max(1, Math.ceil(h / k));
+        var oc = this._tmpCv || (this._tmpCv = document.createElement('canvas'));
+        oc.width = tw; oc.height = th;
+        var og = oc.getContext('2d'); og.imageSmoothingEnabled = true;
+        og.drawImage(img, dx / k, dy / k, dw / k, dh / k);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(oc, 0, 0, tw, th, 0, 0, tw * k, th * k);
+        ctx.imageSmoothingEnabled = true;
+      } else ctx.drawImage(img, dx, dy, dw, dh);
+    } else ctx.drawImage(img, dx, dy, dw, dh);
+
+    if (st.lens > 0.004) {
+      var B = 12;
+      if (!st.grid) {
+        var cols = Math.ceil(w / B), rows = Math.ceil(h / B);
+        var gc = document.createElement('canvas'); gc.width = cols; gc.height = rows;
+        var gg = gc.getContext('2d'); gg.drawImage(img, dx / B, dy / B, dw / B, dh / B);
+        try { st.grid = { cols: cols, rows: rows, d: gg.getImageData(0, 0, cols, rows).data }; } catch (err) { st.grid = { cols: 0, rows: 0, d: [] }; }
+      }
+      var G = st.grid, R = 120, time = now / 1000, pal = this.LENSPAL;
+      var c0 = Math.max(0, Math.floor((st.mx - R) / B)), c1 = Math.min(G.cols - 1, Math.ceil((st.mx + R) / B));
+      var r0 = Math.max(0, Math.floor((st.my - R) / B)), r1 = Math.min(G.rows - 1, Math.ceil((st.my + R) / B));
+      for (var pass = 0; pass < 2; pass++) {
+        for (var gy = r0; gy <= r1; gy++) for (var gx = c0; gx <= c1; gx++) {
+          var ccx = gx * B + B / 2, ccy = gy * B + B / 2, ddx = ccx - st.mx, ddy = ccy - st.my;
+          var dist = Math.sqrt(ddx * ddx + ddy * ddy);
+          if (dist > R) continue;
+          var fall = Math.pow(1 - dist / R, 1.25) * st.lens, lift = fall * 5;
+          if (pass === 0) {
+            ctx.fillStyle = 'rgba(0,0,0,' + (0.6 * fall).toFixed(3) + ')';
+            ctx.fillRect(gx * B + lift * 0.3, gy * B + lift * 0.3, B, B);
+            continue;
+          }
+          var o = (gy * G.cols + gx) * 4, rr = G.d[o], g2 = G.d[o + 1], bb = G.d[o + 2];
+          var wave = 0.5 + 0.5 * Math.sin(dist * 0.075 - time * 6.5);
+          var pc = pal[(gx + gy * 3 + Math.floor(time * 3)) % pal.length], mix = fall * 0.6 * wave;
+          rr += (pc[0] - rr) * mix; g2 += (pc[1] - g2) * mix; bb += (pc[2] - bb) * mix;
+          var br = 1 + 0.4 * fall * wave;
+          rr = Math.min(248, Math.round(rr * br / 8) * 8); g2 = Math.min(248, Math.round(g2 * br / 8) * 8); bb = Math.min(248, Math.round(bb * br / 8) * 8);
+          ctx.fillStyle = 'rgb(' + rr + ',' + g2 + ',' + bb + ')';
+          ctx.fillRect(gx * B - lift, gy * B - lift, B - 1, B - 1);
+        }
+      }
+    }
+    st.clean = !active;
+  }
+
+  renderVals() {
+    var s = this.state, self = this;
+
+    var text = 'Old-school gamers at heart. We grew up on the pixelated games of the late ’90s — and now we’re bringing those styles and ideas back, refreshed for today.';
+    var parts = text.split(' ');
+    var words = parts.map(function (t, i) {
+      var a = 5 + (i / parts.length) * 80;
+      var c = t === 'Old-school' ? '#cbdb2a' : (t === 'pixelated' ? '#00acdc' : (t === 'refreshed' ? '#cc519e' : '#F5F6FA'));
+      return { t: t, a: (a / 100).toFixed(3), b: ((a + 8) / 100).toFixed(3), c: c };
+    });
+
+    var wipe = [], pal = ['#cbdb2a', '#00a651', '#00acdc', '#524fa2', '#662d91', '#b62467', '#f37131', '#3168b2'];
+    for (var wr = 0; wr < 9; wr++) for (var wc = 0; wc < 16; wc++) {
+      wipe.push({ d: Math.round((wc + wr * 1.2) * 11) + 'ms', bg: s.wipeCol || pal[(wc * 3 + wr * 5) % pal.length] });
+    }
+
+    var tiltFn = function (e) {
+      try {
+        var el = e.currentTarget, r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
+        el.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
+      } catch (err) {}
+    };
+    var untiltFn = function (e) { try { e.currentTarget.style.setProperty('--mx', '0'); e.currentTarget.style.setProperty('--my', '0'); } catch (err) {} };
+
+    var games = this.GAMES.map(function (g, k) {
+      var feats = (g.feats || [
+        { t: '[Feature title]', p: '[Two lines on a core mechanic.]' },
+        { t: '[Feature title]', p: '[Two lines on the world or story.]' },
+        { t: '[Feature title]', p: '[Two lines on progression or replayability.]' }
+      ]).map(function (f, fi) { return { n: '0' + (fi + 1), t: f.t, p: f.p }; });
+      return Object.assign({}, g, {
+        hasCover: !!g.cover, noCover: !g.cover,
+        hasShots: !!(g.shots && g.shots.length), noShots: !(g.shots && g.shots.length),
+        shots: (g.shots || []).map(function (sh, si) { return { src: sh.src, cap: sh.cap, cls: (si === 0 || si === 5) ? 'big' : '', open: function () { self.setState({ lb: si }); } }; }),
+        titleCls: g.logoInArt ? 'sr' : '',
+        frontW: '60%',
+        hook: g.hook || '[Hook headline — max 6 words]',
+        pitch: g.pitch || '[Pitch — 2–3 sentences: who you are, what you do, why it’s different.]',
+        feats: feats,
+        story: g.story || [],
+        hasStory: !!(g.story && g.story.length),
+        icon: self.ICONS[g.id],
+        onCls: s.active === k ? 'on' : '',
+        activate: function () { if (self.state.active !== k) self.setState({ active: k }); },
+        tilt: tiltFn, untilt: untiltFn,
+        open: function () { self.go(g.id, null); }
+      });
+    });
+    var idx = -1;
+    for (var i = 0; i < games.length; i++) if (games[i].id === s.view) idx = i;
+    var cur = idx >= 0 ? games[idx] : games[0];
+    var nextGame = games[(idx + 1 + games.length) % games.length];
+
+    var helix = [];
+    for (var hI = 0; hI < 12; hI++) {
+      var hg = games[hI % games.length];
+      var hk = Math.floor(hI / games.length), hs = hg.shots && hg.shots.length ? hg.shots[hk % hg.shots.length] : null;
+      helix.push({ i: hI, name: hg.name, accent: hg.accent, hasCover: hg.hasCover, cover: hs ? hs.src : hg.cover, focus: hs ? '50% 50%' : (hg.focus || '50% 50%'), label: hs ? hs.cap.toUpperCase() : '[SCREENSHOT ' + (hk + 1) + ']', open: hg.open });
+    }
+
+    var team = this.TEAM.map(function (m, k) {
+      return { name: m.name, role: m.role, color: m.color, onCls: s.member === k ? 'on' : '', pick: function () { if (self.state.member !== k) self.setState({ member: k }); } };
+    });
+
+    return {
+      isHome: s.view === 'home',
+      isGame: s.view !== 'home',
+      goHome: function () { self.go('home', null); },
+      toGames: function () { self.go('home', 'pis-games'); },
+      toLab: function () { self.go('home', 'pis-lab'); },
+      toTeam: function () { self.go('home', 'pis-team'); },
+      toContact: function () { self.scrollTo('pis-contact'); },
+      heroBurst: function (e) {
+        try {
+          if (e.target && e.target.closest && e.target.closest('button,a')) return;
+          var cv = document.getElementById('pi-hero-cv'); if (!cv) return;
+          var r = cv.getBoundingClientRect();
+          self.burst(e.clientX - r.left, e.clientY - r.top);
+        } catch (err) {}
+      },
+      replay: function (e) { try { e.stopPropagation(); } catch (err) {} self.replay(); },
+      venomMove: function (e) {
+        try {
+          var el = e.currentTarget, r = el.getBoundingClientRect();
+          var dx = (e.clientX - (r.left + r.width / 2)) * 0.55, dy = (e.clientY - (r.top + r.height / 2)) * 0.9;
+          el.style.setProperty('--tx', Math.max(-90, Math.min(90, dx)).toFixed(1) + 'px');
+          el.style.setProperty('--ty', Math.max(-34, Math.min(34, dy)).toFixed(1) + 'px');
+        } catch (err) {}
+      },
+      venomLeave: function (e) { try { e.currentTarget.style.setProperty('--tx', '0px'); e.currentTarget.style.setProperty('--ty', '0px'); } catch (err) {} },
+      stageTilt: function (e) {
+        try {
+          var el = e.currentTarget, r = el.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+          el.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+        } catch (err) {}
+      },
+      lbOn: s.lb != null && !!(cur.shots && cur.shots[s.lb]) && s.view !== 'home',
+      lb: (s.lb != null && cur.shots && cur.shots[s.lb]) ? { src: cur.shots[s.lb].src, cap: cur.shots[s.lb].cap, n: (s.lb + 1) + ' / ' + cur.shots.length } : { src: '', cap: '', n: '' },
+      lbClose: function () { self.setState({ lb: null }); },
+      lbPrev: function () { var n = cur.shots.length; self.setState({ lb: ((self.state.lb || 0) - 1 + n) % n }); },
+      lbNext: function () { var n = cur.shots.length; self.setState({ lb: ((self.state.lb || 0) + 1) % n }); },
+      stageUntilt: function (e) { try { e.currentTarget.style.setProperty('--rx', '0deg'); e.currentTarget.style.setProperty('--ry', '0deg'); } catch (err) {} },
+      navTiles: this.TILES.map(function (t) {
+        return { x: (t[0] * 2.7).toFixed(1) + 'px', y: ((t[1] + 0.89) * 2.7).toFixed(1) + 'px', a: t[3] + 'deg', bg: t[2] };
+      }),
+      pxCells: this.pxCells(),
+      vsteps: [
+        ['Polygons', 'Every character starts as a mesh. Viper: ' + ((this._viper && this._viper.tris) ? this._viper.tris.toLocaleString('en-US') : '8,996') + ' triangles.'],
+        ['Parts', 'Head, torso, arms, legs — each piece driven by its own bones.'],
+        ['Shape & light', 'Flat-shaded polygons, lit the way 1997 lit them.'],
+        ['PSX look', 'Low resolution, snapping vertices, crunchy textures.'],
+        ['Modern feel', 'Game-ready animation — and the head follows your cursor.']
+      ].map(function (sx, si) { return { n: '0' + (si + 1), t: sx[0], p: sx[1], cls: s.vstage === si ? 'on' : '' }; }),
+      vhud: ['WIREFRAME · 8,996 TRIS', 'PARTS · 34 BONES', 'FLAT SHADED', 'PSX · LOW-RES · SNAP', 'LIVE · ' + (s.vclip || 'idle').toUpperCase()][s.vstage] || '',
+      vload: s.vstatus === 'loading' ? 'LOADING VIPER…' : (s.vstatus === 'error' ? '3D PREVIEW UNAVAILABLE' + (s.verr ? ' — ' + s.verr : '') : ''),
+      banner: this.banner(),
+      devlog: this.devlog(),
+      promptD: this.devlog().reduce(function (acc, l) { return Math.max(acc, parseFloat(l.d) + l.n * 0.026); }, 0).toFixed(2) + 's',
+      pxMove: function (e) {
+        try {
+          var el = e.currentTarget, r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 40 - 0.5).toFixed(2));
+          el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 8 - 0.5).toFixed(2));
+        } catch (err) {}
+      },
+      pxLeave: function (e) { try { e.currentTarget.style.setProperty('--mx', '-99'); e.currentTarget.style.setProperty('--my', '-99'); } catch (err) {} },
+      pxEnterOld: function (e) {
+        try {
+          var el = e.currentTarget, r = el.getBoundingClientRect();
+          el.style.setProperty('--ox', Math.max(0, Math.min(23, Math.floor((e.clientX - r.left) / r.width * 24))));
+          el.style.setProperty('--oy', Math.max(0, Math.min(4, Math.floor((e.clientY - r.top) / r.height * 5))));
+        } catch (err) {}
+      },
+      depthH: (this.SCENES.reduce(function (t, sc) { return t + sc.d; }, 0) + this.DT * (this.SCENES.length - 1) + 1) * 100 + 'vh',
+      aiWords: 'A camera has never taken a great photo on its own.'.split(' ').map(function (t, i, arr) { var a = 0.02 + (i / arr.length) * 0.2; return { t: t, a: a.toFixed(3), c: t === 'camera' ? '#00acdc' : (t === 'own.' ? '#cbdb2a' : '#F5F6FA') }; }),
+      words: words,
+      wipe: wipe,
+      wipeOn: s.wipeOn,
+      games: games,
+      cur: cur,
+      nextGame: nextGame,
+      helix: helix,
+      team: team,
+      cm: this.TEAM[s.member],
+      year: new Date().getFullYear()
+    };
+  }
+}
+
+Component.prototype.render = function () {
+  var v = this.renderVals();
+  return html`<div class="pis" style="width: 100%; min-height: 100%">
+
+  
+  <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+    <defs>
+      <filter id="pi-liquid" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.022" numOctaves="2" seed="7" result="n">
+          <animate attributeName="baseFrequency" dur="9s" values="0.008 0.022;0.014 0.04;0.008 0.022" repeatCount="indefinite"></animate>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="pi-liquid-soft" x="-5%" y="-30%" width="110%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.01 0.06" numOctaves="1" seed="2" result="n">
+          <animate attributeName="baseFrequency" dur="7s" values="0.01 0.06;0.016 0.09;0.01 0.06" repeatCount="indefinite"></animate>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="pi-goo" x="-40%" y="-80%" width="180%" height="260%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"></feGaussianBlur>
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"></feColorMatrix>
+        <feGaussianBlur in="goo" stdDeviation="3.5" result="soft"></feGaussianBlur>
+        <feSpecularLighting in="soft" surfaceScale="6" specularConstant="1.2" specularExponent="26" result="spec">
+          <fePointLight x="-40" y="-160" z="220"></fePointLight>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="goo" operator="in" result="shine"></feComposite>
+        <feComposite in="goo" in2="shine" operator="arithmetic" k1="0" k2="1" k3="0.9" k4="0"></feComposite>
+      </filter>
+    </defs>
+  </svg>
+
+  
+  <nav class="nav" aria-label="Main">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px">
+      <button class="brand" type="button" onClick=${v.goHome}>
+        <span aria-hidden="true" style="position: relative; display: block; width: 26px; height: 30px">
+          ${(v.navTiles || []).map((n, $index) => html`
+            <i style="position: absolute; left: ${n.x}; top: ${n.y}; width: 2.4px; height: 2.4px; transform: rotate(${n.a}); background: ${n.bg}"></i>
+          `)}
+        </span>
+        Pixel Infinity Studios
+      </button>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+        <button class="navbtn" type="button" onClick=${v.toGames}>Games</button>
+        <button class="navbtn" type="button" onClick=${v.toLab}>Lab</button>
+        <button class="navbtn" type="button" onClick=${v.toTeam}>Team</button>
+        <button class="navbtn" type="button" onClick=${v.toContact}>Contact</button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </nav>
+
+  
+  ${(v.isHome) ? html`
+  <main class="depth" style="height: ${v.depthH}"><div class="dstage">
+
+    
+    <section id="pis-top" class="hero scene" onClick=${v.heroBurst}>
+      <div class="herostick">
+        <canvas id="pi-hero-cv" class="herocv" aria-hidden="true"></canvas>
+        <h1 class="sr">Pixel Infinity Studios — by Allegre Gamer</h1>
+        <div class="herofade">
+          <div class="late" style="display: flex; flex-direction: column; align-items: center; gap: 26px">
+            <p class="tagline">Where pixels create magic.</p>
+          </div>
+        </div>
+        <p class="hint late2" aria-hidden="true">SCROLL TO DETONATE · CLICK TO BURST</p>
+      </div>
+    </section>
+
+    
+    <section id="pis-lab" class="story scene">
+      <div style="position: sticky; top: 52px; min-height: 640px; display: flex; align-items: center">
+        <div class="wrap" style="width: 100%">
+          <p class="eyebrow">Our approach</p>
+          <p style="margin: 0; max-width: 1060px; font: 700 clamp(30px, 4.4vw, 60px)/1.12 Inter, sans-serif; letter-spacing: -.04em">
+            ${(v.words || []).map((w, $index) => html`<span class="word" style="--a: ${w.a}; --b: ${w.b}; --to: ${w.c}">${w.t} </span>`)}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="pis-build" class="vsec scene">
+      <div class="vstick">
+        <div class="wrap" style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center">
+          <div>
+            <p class="eyebrow">How we build</p>
+            <h2 class="h2">From polygon<br />to game.</h2>
+            <ol class="vsteps">
+              ${(v.vsteps || []).map((s, $index) => html`
+                <li class=${s.cls}><b>${s.n}</b><span><strong>${s.t}</strong>${s.p}</span></li>
+              `)}
+            </ol>
+          </div>
+          <div class="vstage">
+            <canvas id="pi-viper-cv" class="vcv" role="img" aria-label="Viper, a 3D character, shown in five stages: wireframe, parts, flat shading, PSX look and live animation"></canvas>
+            <div class="vhud" aria-hidden="true"><span>VIPER</span><span>${v.vhud}</span></div>
+            <p class="vload">${v.vload}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="pis-games" class="scene" style="padding: 140px 0; background: #070A13; border-top: 1px solid rgba(255,255,255,.06)">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+        <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+          <div>
+            <p class="eyebrow">Our games</p>
+            <h2 class="h2">Three worlds<br />in the making.</h2>
+          </div>
+          <p class="lead" style="max-width: 380px">PSX graphics. Modern mechanics. Hover to open a world, click to step inside.</p>
+        </div>
+        <div class="acc">
+          ${(v.games || []).map((g, $index) => html`
+            <button class="panel ${g.onCls}" type="button" onMouseEnter=${g.activate} onFocus=${g.activate} onMouseMove=${g.tilt} onMouseLeave=${g.untilt} onClick=${g.open} style="--acc: ${g.accent}; --acct: ${g.accentText}">
+              <span class="p-art dart" aria-hidden="true">${(g.hasCover) ? html`<canvas class="pximg p-img" data-src=${g.cover} data-focus=${g.focus}></canvas>` : null}</span>
+              ${(g.noCover) ? html`<svg class="p-emb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${g.icon}></path></svg>` : null}
+              <span class="p-shade" aria-hidden="true"></span>
+              <span class="p-vert">${g.name}</span>
+              <span class="p-body">
+                <span class="chip"><span class="dot"></span>${g.genre}</span>
+                <span class="p-name">${g.name}</span>
+                <span class="p-line">${g.line}</span>
+                <span class="p-more">Step inside →</span>
+              </span>
+            </button>
+          `)}
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="pis-devlog" class="scene" style="padding: 140px 0; background: #03050D">
+      <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 56px; align-items: center">
+        <div class="reveal">
+          <p class="eyebrow">Devlog</p>
+          <h2 class="h2">Straight from<br />the lab.</h2>
+          <p class="lead" style="margin-top: 22px; max-width: 440px">What we're working on, typed live. New lines land here as the games move forward.</p>
+        </div>
+        <div id="pi-term" class="term">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>pixel-infinity — devlog</span></div>
+          <div class="term-banner" aria-hidden="true">
+            ${(v.banner || []).map((b, $index) => html`<span>${b}</span>`)}
+          </div>
+          <div class="term-body">
+            ${(v.devlog || []).map((l, $index) => html`
+              <p class="tl"><span class="tl-in" style="--n: ${l.n}; --d: ${l.d}"><span class="tdim">${'>'} ${l.date}</span>  <span style="color: ${l.c}">${l.game}</span>  ${l.msg}</span></p>
+            `)}
+            <p class="tl"><span class="tl-in" style="--n: 2; --d: ${v.promptD}">${'>'} </span><i class="tcaret"></i></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="pis-spiral" class="spiral scene">
+      <div class="spstick">
+        <div class="sphead wrap" style="text-align: center">
+          <p class="eyebrow">From the lab</p>
+          <h2 class="h2">A spiral of work in progress.</h2>
+        </div>
+        <div class="spstage">
+          <div class="helix">
+            ${(v.helix || []).map((h, $index) => html`
+              <button class="hcard" type="button" onClick=${h.open} style="--i: ${h.i}; --acc: ${h.accent}">
+                <span class="hc-art dart" aria-hidden="true">${(h.hasCover) ? html`<canvas class="pximg hc-img" data-src=${h.cover} data-focus=${h.focus}></canvas>` : null}</span>
+                <span class="hc-txt"><b>${h.name}</b><span>${h.label}</span></span>
+              </button>
+            `)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="pis-team" class="scene" style="padding: 140px 0; background: #03050D">
+      <div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+        <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: end">
+          <div>
+            <p class="eyebrow">Who we are</p>
+            <h2 class="h2">Small pixels.<br />Big worlds.</h2>
+          </div>
+          <p class="lead">At Pixel Infinity Studios, we believe in the magic of collaboration. Just like pixels — the smallest parts of an image — together, we create worlds that inspire, excite, and entertain. Based in Sydney, Australia.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; align-items: stretch">
+          <div class="portrait">
+            <canvas id="pi-team-cv" class="teamcv" role="img" aria-label="Particle portrait of ${v.cm.name}"></canvas>
+            <div class="pcap">
+              <div><p style="margin: 0; font: 700 24px Inter, sans-serif; letter-spacing: -.02em">${v.cm.name}</p><p style="margin: 4px 0 0; font: 400 14px Inter, sans-serif; color: #9AA3B5">${v.cm.role}</p></div>
+              <span style="font: 500 11px 'JetBrains Mono', monospace; color: #7C859A; letter-spacing: .08em">PARTICLE PORTRAIT</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; justify-content: center">
+            ${(v.team || []).map((m, $index) => html`
+              <button class="member ${m.onCls}" type="button" onMouseEnter=${m.pick} onFocus=${m.pick} onClick=${m.pick}>
+                <span style="display: flex; align-items: center; gap: 14px"><i class="sw" style="background: ${m.color}"></i><b>${m.name}</b></span>
+                <span>${m.role}</span>
+              </button>
+            `)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="pis-ai" class="scene" style="background: #03050D">
+      <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px; align-items: center">
+        <div>
+          <p class="eyebrow">AI disclosure</p>
+          <h2 class="h2" style="font-size: clamp(32px, 4vw, 56px)">${(v.aiWords || []).map((w, $index) => html`<span class="word" style="--a: ${w.a}; --to: ${w.c}">${w.t} </span>`)}</h2>
+          <p class="lead aip" style="margin-top: 24px; --s: .26">AI is a tool — like a camera. Put the best camera in the world in hands with nothing to say, and you get nothing worth seeing. The same is true of the AI tools we work with: they don't have ideas, taste or a reason to make something. We do.</p>
+          <p class="lead aip" style="margin-top: 16px; --s: .34">We're a small indie studio with far more ideas than hands. These tools let ideas that would otherwise have stayed in a notebook finally see the light. Every one of them starts with a person — and every final call is still made by one.</p>
+          <p class="aiq">The vision is human.<br />The tools help it reach you.</p>
+        </div>
+        <ul class="ailist">
+          <li style="--i: 0"><span class="aik">Concept art</span><span class="aid">Inspired and directed by humans, refined with AI image tools.</span><span class="ait">HUMAN + AI</span></li>
+          <li style="--i: 1"><span class="aik">3D models</span><span class="aid">Meshy AI or third-party assets, chosen project by project.</span><span class="ait third">AI + ASSETS</span></li>
+          <li style="--i: 2"><span class="aik">Code & engine</span><span class="aid">Developed with Claude Max on three.js — or Unity when a project calls for it.</span><span class="ait">HUMAN + AI</span></li>
+          <li style="--i: 3"><span class="aik">Music & sound</span><span class="aid">Akovia Production, with AI-assisted tools.</span><span class="ait">HUMAN + AI</span></li>
+          <li style="--i: 4"><span class="aik">Voice acting</span><span class="aid">Recorded by human actors.</span><span class="ait human">100% HUMAN</span></li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section id="pis-join" class="scene" style="padding: 40px 0 160px; background: #03050D">
+      <div class="wrap">
+        <div class="reveal" style="border-radius: 32px; background: #0B0F1A; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); padding: 64px 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px">
+          <h3 class="h2" style="font-size: clamp(34px, 4.4vw, 56px)">Join the journey.</h3>
+          <p class="lead" style="max-width: 520px">We're always looking for people who share our passion for games.</p>
+          <a class="pxb" href="mailto:pixelinfinitystudios@gmail.com" style="margin-top: 14px" onMouseMove=${v.pxMove} onMouseLeave=${v.pxLeave}>
+            <span class="pxb-grid" aria-hidden="true">${(v.pxCells || []).map((c, $index) => html`<i class=${c.cls} style="--cx: ${c.x}; --cy: ${c.y}; --c: ${c.c}"></i>`)}</span>
+            <span class="pxb-label">Get in touch</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div></main>
+  ` : null}
+
+  
+  ${(v.isGame) ? html`
+  <main class="enter" style="--acc: ${v.cur.accent}; --acct: ${v.cur.accentText}; position: relative">
+    <div class="wrap" style="padding-top: 24px">
+      <button class="textlink" type="button" onClick=${v.toGames}><span aria-hidden="true">←</span> All games</button>
+    </div>
+
+    <section class="wrap" style="padding-top: 20px">
+      <div class="pstage" onMouseMove=${v.stageTilt} onMouseLeave=${v.stageUntilt}>
+        <div class="pscene">
+          <div class="pl pl-bg dart">${(v.cur.hasCover) ? html`<canvas class="pximg pg-img" data-src=${v.cur.cover} data-focus=${v.cur.focus} role="img" aria-label="${v.cur.name} cover art"></canvas>` : null}</div>
+          <div class="pl pg-shade" aria-hidden="true"></div>
+          ${(v.cur.noCover) ? html`<div class="pl pl-floor" aria-hidden="true"></div>` : null}
+          ${(v.cur.noCover) ? html`<svg class="pl pl-emb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${v.cur.icon}></path></svg>` : null}
+          <div class="pl pl-front" style="max-width: ${v.cur.frontW}">
+            <span class="chip"><span class="dot"></span>${v.cur.status}</span>
+            <h1 class="display ${v.cur.titleCls}">${v.cur.name}</h1>
+            <p class="lead" style="color: #E6E9F0; max-width: 620px">${v.cur.line}</p>
+            ${(v.cur.noCover) ? html`<p style="margin: 0; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .08em; color: #7C859A">[KEY ART 2560 × 1440 — LAYERED: BACKGROUND / MIDGROUND / CHARACTER PNGs]</p>` : null}
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; margin-top: 48px">
+        <a class="pxb" href="#" onMouseMove=${v.pxMove} onMouseLeave=${v.pxLeave}>
+          <span class="pxb-grid" aria-hidden="true">${(v.pxCells || []).map((c, $index) => html`<i class=${c.cls} style="--cx: ${c.x}; --cy: ${c.y}; --c: ${c.c}"></i>`)}</span>
+          <span class="pxb-label">Wishlist on Steam</span>
+        </a>
+        <a class="pxb ghost" href="#" onMouseMove=${v.pxMove} onMouseLeave=${v.pxLeave}>
+          <span class="pxb-grid" aria-hidden="true">${(v.pxCells || []).map((c, $index) => html`<i class=${c.cls} style="--cx: ${c.x}; --cy: ${c.y}; --c: ${c.c}"></i>`)}</span>
+          <span class="pxb-label">Watch the trailer</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top: 120px">
+      <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; align-items: start">
+        <div>
+          <p class="eyebrow">The game</p>
+          <h2 class="h2" style="color: #E6E9F0">${v.cur.hook}</h2>
+        </div>
+        <p class="lead">${v.cur.pitch}</p>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-top: 56px">
+      <dl class="spec reveal">
+        <div><dt>Genre</dt><dd>${v.cur.genre}</dd></div>
+        <div><dt>Platforms</dt><dd>[PC · Steam]</dd></div>
+        <div><dt>Release</dt><dd>[TBA]</dd></div>
+        <div><dt>Players</dt><dd>[1 / 1–2 local]</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap" style="padding-top: 120px">
+      <p class="eyebrow">Features</p>
+      <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+        ${(v.cur.feats || []).map((f, $index) => html`
+          <div class="feat"><span class="num">${f.n}</span><h4>${f.t}</h4><p>${f.p}</p></div>
+        `)}
+      </div>
+    </section>
+
+    ${(v.cur.hasStory) ? html`
+      <section class="wrap" style="padding-top: 120px">
+        <p class="eyebrow">Behind the game</p>
+        <div class="story reveal">
+          ${(v.cur.story || []).map((s, $index) => html`
+            <article><h3>${s.t}</h3><p>${s.p}</p></article>
+          `)}
+        </div>
+      </section>
+    ` : null}
+
+    <section class="wrap" style="padding-top: 120px">
+      <p class="eyebrow">Screenshots</p>
+      ${(v.cur.hasShots) ? html`
+        <div class="shots">
+          ${(v.cur.shots || []).map((sh, $index) => html`
+            <button class="shot ${sh.cls}" type="button" onClick=${sh.open} aria-label="Open screenshot: ${sh.cap}">
+              <canvas class="pximg" data-src=${sh.src} data-focus="50% 50%"></canvas>
+              <span class="shot-cap">${sh.cap}</span>
+            </button>
+          `)}
+        </div>
+      ` : null}
+      ${(v.cur.noShots) ? html`
+      <div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+        <div class="ph liquid-hover" style="aspect-ratio: 16 / 9"><span class="liq dart" aria-hidden="true"></span><span><b>Screenshot 1</b>1920 × 1080</span></div>
+        <div class="ph liquid-hover" style="aspect-ratio: 16 / 9"><span class="liq dart" aria-hidden="true"></span><span><b>Screenshot 2</b>1920 × 1080</span></div>
+        <div class="ph liquid-hover" style="aspect-ratio: 16 / 9"><span class="liq dart" aria-hidden="true"></span><span><b>Screenshot 3</b>1920 × 1080</span></div>
+        <div class="ph liquid-hover" style="aspect-ratio: 16 / 9"><span class="liq dart" aria-hidden="true"></span><span><b>Screenshot 4</b>1920 × 1080</span></div>
+      </div>
+      ` : null}
+    </section>
+
+    <section class="wrap" style="padding-top: 120px; padding-bottom: 140px">
+      <p class="eyebrow">Trailer</p>
+      <div class="ph liquid-hover reveal" style="aspect-ratio: 16 / 9; min-height: 220px"><span class="liq dart" aria-hidden="true"></span><span><b>Trailer</b>YouTube link</span></div>
+      <button class="textlink" type="button" onClick=${v.nextGame.open} style="margin-top: 56px; font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -.04em; color: #F5F6FA">Next: ${v.nextGame.name} <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+  ` : null}
+
+  
+  <footer id="pis-contact" class="foot" style="border-top: 1px solid rgba(255,255,255,.08); background: #03050D; padding: 64px 0 32px">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
+        <div>
+          <p style="margin: 0 0 12px; font: 600 13px Inter, sans-serif; color: #F5F6FA">Contact</p>
+          <a href="mailto:pixelinfinitystudios@gmail.com">pixelinfinitystudios@gmail.com</a>
+        </div>
+        <div>
+          <p style="margin: 0 0 12px; font: 600 13px Inter, sans-serif; color: #F5F6FA">Follow</p>
+          <div style="display: flex; flex-direction: column">
+            <a href="https://twitter.com/PixelInfinity_S">X / Twitter</a>
+            <a href="https://www.instagram.com/pixelinfinitystudios">Instagram</a>
+            <a href="https://discord.gg/4tDXx6Sux4">Discord</a>
+            <a href="https://www.youtube.com/@PixelInfinityStudios">YouTube</a>
+            <a href="https://www.facebook.com/profile.php?id=61572510234627">Facebook</a>
+          </div>
+        </div>
+        <div>
+          <p style="margin: 0 0 12px; font: 600 13px Inter, sans-serif; color: #F5F6FA">Games</p>
+          <div style="display: flex; flex-direction: column; align-items: flex-start">
+            ${(v.games || []).map((g, $index) => html`
+              <button class="navbtn" type="button" onClick=${g.open} style="padding: 0; min-height: 32px; font-size: 14px; font-weight: 400">${g.name}</button>
+            `)}
+          </div>
+        </div>
+        <div>
+          <p style="margin: 0 0 12px; font: 600 13px Inter, sans-serif; color: #F5F6FA">Location</p>
+          <p style="margin: 0; font: 400 14px Inter, sans-serif; color: #C9CED9">Sydney, Australia</p>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; font: 400 12px Inter, sans-serif; color: #8A93A6">© ${v.year} Pixel Infinity Studios. All rights reserved.</div>
+    </div>
+  </footer>
+
+  
+  ${(v.lbOn) ? html`
+    <div class="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+      <button class="lb-bg" type="button" aria-label="Close viewer" onClick=${v.lbClose}></button>
+      <figure class="lb-fig"><img src=${v.lb.src} alt=${v.lb.cap} /><figcaption><span>${v.lb.cap}</span><span>${v.lb.n}</span></figcaption></figure>
+      <button class="lb-nav prev" type="button" aria-label="Previous screenshot" onClick=${v.lbPrev}>${'<'}</button>
+      <button class="lb-nav next" type="button" aria-label="Next screenshot" onClick=${v.lbNext}>${'>'}</button>
+      <button class="lb-nav lb-x" type="button" aria-label="Close viewer" onClick=${v.lbClose}>X</button>
+    </div>
+  ` : null}
+
+  
+  ${(v.wipeOn) ? html`
+    <div class="wipe" aria-hidden="true">
+      ${(v.wipe || []).map((q, $index) => html`
+        <i style="--wd: ${q.d}; background: ${q.bg}"></i>
+      `)}
+    </div>
+  ` : null}
+</div>`;
+};
+htmPreact.render(html`<${Component} />`, document.getElementById('app'));
+})();
+</script>
+</body>
 </html>
