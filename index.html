@@ -434,9 +434,10 @@ class Component extends PreactComponent {
       { name: 'Alessandro Gregori', role: 'CEO & Game Designer', color: '#7A6CFF', photo: '/assets/alessandro.jpg' },
       { name: 'Aslan Sepe', role: 'Music Producer', color: '#00a651', photo: '/assets/aslan.jpg' },
       { name: 'Anya Filipenko', role: 'Art Director', color: '#cc519e', photo: '/assets/anya.jpg' },
-      { name: 'Christian Zaffi', role: 'Quality Assurance', color: '#00acdc' },
+      { name: 'Christian Zaffi', role: 'Quality Assurance', color: '#00acdc', photo: '/assets/zaffi.jpg' },
       { name: 'Peter Petrov', role: 'Game Developer', color: '#cbdb2a', photo: '/assets/peter.jpg' },
-      { name: 'Claude AI', role: 'Programmer', color: '#D97757' }
+      { name: 'Claude AI', role: 'Programmer', color: '#D97757', photo: '/assets/claude.jpg' },
+      { name: 'Pet Studios', role: 'Latte, Jelly & Raja — Chief Morale Officers', color: '#f37131', photo: '/assets/pets.jpg' }
     ].map(function (m) {
       m.initials = m.name.split(/[\s&]+/).filter(Boolean).map(function (p) { return p[0]; }).join('').slice(0, 2);
       return m;
