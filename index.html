@@ -353,7 +353,7 @@ class Component extends PreactComponent {
     // Pixel Infinity logo tiles: [col, row, colour, angle] — from the studio boot intro
     this.TILES = [[1,0,"#bfd848",0],[2,0,"#9ba8d6",0],[3,0,"#00a651",0],[4,0,"#cbdb2a",0],[1,1,"#79b5e3",0],[2,1,"#00a651",0],[3,1,"#cbdb2a",0],[5,1,"#cbdb2a",0],[6,1,"#fff200",0],[1,2,"#524fa2",0],[2,2,"#6cc8bf",0],[3,2,"#81c560",0],[4,2,"#cbdb2a",0],[5,2,"#00a651",0],[6,2,"#cbdb2a",0],[1,3,"#00acdc",0],[2,3,"#524fa2",0],[3,3,"#b5e3ef",0],[4,3,"#00a651",0],[5,3,"#cbdb2a",0],[6,3,"#74c25d",0],[7,3,"#ec1c24",0],[1,4,"#524fa2",0],[2,4,"#73d0ee",0],[3,4,"#524fa2",0],[4,4,"#98d8e0",0],[5,4,"#0f9647",0],[6,4,"#abd037",0],[7,4,"#00a651",0],[1,5,"#662d91",0],[2,5,"#524fa2",0],[3,5,"#13acbf",0],[4,5,"#524fa2",0],[1,6,"#a264a9",0],[2,6,"#662d91",0],[3,6,"#524fa2",0],[4,6,"#3168b2",0],[1,7,"#662d91",0],[2,7,"#b62467",0],[3,7,"#493292",0],[4,7,"#524fa2",0],[1,8,"#cc519e",0],[2,8,"#8e54a2",0],[3,8,"#b62467",0],[4,8,"#662d91",0],[0,9,"#f15922",0],[1,9,"#f37131",0],[2,9,"#b62467",0],[3,9,"#662d91",0],[4,9,"#b62467",0],[7.92,-0.89,"#fff200",6],[6.46,-0.4,"#cbdb2a",0],[7.53,0.55,"#cbdb2a",2],[5.19,-0.39,"#9bcb3b",1],[7.35,1.77,"#eff1ab",1],[8.47,3.62,"#ed1c24",15]];
     this.GAMES = [
-      { id: 'stink', name: 'STINK!', genre: 'Survival-action comedy', status: 'In development', release: 'May 2027', accent: '#cbdb2a', accentText: '#DDEA6A',
+      { id: 'stink', name: 'STINK!', genre: 'Survival-action comedy', status: 'In development', release: 'May 2027', steam: 'https://store.steampowered.com/app/5849700', accent: '#cbdb2a', accentText: '#DDEA6A',
         cover: '/assets/cover-stink.jpg', focus: '50% 30%', logoInArt: true,
         trailer: '/assets/stink-trailer-final.mp4', poster: '/assets/stink-01.jpg',
         shots: [
@@ -1380,7 +1380,7 @@ class Component extends PreactComponent {
       return Object.assign({}, g, {
         hasCover: !!g.cover, noCover: !g.cover,
         hasShots: !!(g.shots && g.shots.length), noShots: !(g.shots && g.shots.length),
-        release: g.release || '[TBA]', hasTrailer: !!g.trailer, noTrailer: !g.trailer, trailer: g.trailer || '', poster: g.poster || '',
+        release: g.release || '[TBA]', steam: g.steam || '#', steamTarget: g.steam ? '_blank' : '_self', hasTrailer: !!g.trailer, noTrailer: !g.trailer, trailer: g.trailer || '', poster: g.poster || '',
         shots: (g.shots || []).map(function (sh, si) { return { src: sh.src, cap: sh.cap, cls: (si === 0 || si === 5) ? 'big' : '', open: function () { self.setState({ lb: si }); } }; }),
         titleCls: g.logoInArt ? 'sr' : '',
         frontW: '60%',
@@ -1765,7 +1765,7 @@ Component.prototype.render = function () {
         </div>
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; margin-top: 48px">
-        <a class="pxb" href="#" onMouseMove=${v.pxMove} onMouseLeave=${v.pxLeave}>
+        <a class="pxb" href=${v.cur.steam} target=${v.cur.steamTarget} rel="noopener" onMouseMove=${v.pxMove} onMouseLeave=${v.pxLeave}>
           <span class="pxb-grid" aria-hidden="true">${(v.pxCells || []).map((c, $index) => html`<i class=${c.cls} style="--cx: ${c.x}; --cy: ${c.y}; --c: ${c.c}"></i>`)}</span>
           <span class="pxb-label">Wishlist on Steam</span>
         </a>
